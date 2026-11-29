@@ -14,7 +14,7 @@ export interface ClientCaseStudy {
   challenge: string;
   whatWeDid: string[];
   result: string;
-  /** Live product embed, shown only when set (currently just Macheta's ordering system). */
+  /** Live product embed, shown only when set (Macheta's ordering system, Briya's website). */
   embedUrl?: string;
   embedLabel?: string;
 
@@ -84,30 +84,32 @@ export const clients: ClientCaseStudy[] = [
     processImage: { alt: "Roots local search ranking", label: "Local search ranking screenshot" },
   },
   {
-    slug: "brilla",
-    name: "Brilla",
-    industry: "Local Gold Coast business",
+    slug: "briya",
+    name: "Briya",
+    industry: "Exterior cleaning — Gold Coast, Byron Bay & Brisbane",
     tagline: "A brand-new website, paired with a paid strategy built to bring customers in from day one.",
     tags: ["Website", "SEM"],
-    website: undefined,
+    website: "https://www.briya.com.au",
     challenge:
-      "Brilla needed a complete website built from the ground up, and a way to start bringing in new customers as soon as it launched — not wait months for organic traffic to catch up.",
+      "Briya needed a complete website built from the ground up, and a way to start bringing in new customers as soon as it launched — not wait months for organic traffic to catch up.",
     whatWeDid: [
       "Built their entire website from scratch, structured around how they actually acquire customers",
       "Designed a Google Ads (SEM) strategy focused squarely on new business, not just clicks",
     ],
     result:
       "A new website paired with a paid strategy built specifically to drive new customers from launch, rather than a site that just sits there waiting to be found.",
+    embedUrl: "https://www.briya.com.au/",
+    embedLabel: "Briya's live website",
     showcaseTitle: "The website we built",
     showcaseFrame: "browser",
-    showcaseUrl: "brilla.com.au",
+    showcaseUrl: "briya.com.au",
     showcaseImages: [
-      { alt: "Brilla homepage", label: "Homepage" },
-      { alt: "Brilla service page", label: "Service page" },
-      { alt: "Brilla website on mobile", label: "Mobile view" },
+      { alt: "Briya homepage", label: "Homepage" },
+      { alt: "Briya service page", label: "Service page" },
+      { alt: "Briya website on mobile", label: "Mobile view" },
     ],
-    challengeImage: { alt: "Brilla brand / product photo", label: "Brand / product photo" },
-    processImage: { alt: "Brilla Google Ads campaign", label: "Google Ads campaign screenshot" },
+    challengeImage: { alt: "Briya brand / product photo", label: "Brand / product photo" },
+    processImage: { alt: "Briya Google Ads campaign", label: "Google Ads campaign screenshot" },
   },
 ];
 

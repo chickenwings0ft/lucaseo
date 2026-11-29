@@ -26,7 +26,7 @@ const linkedSuburbs = Object.fromEntries(suburbSeoProfiles.map((s) => [s.name, `
 const clientLogos: Record<string, string> = {
   macheta: "/macheta-logo.png",
   roots: "/roots-logo.png",
-  brilla: "/briya-logo.png",
+  briya: "/briya-logo.png",
 };
 
 const faqs = [

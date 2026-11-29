@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/clients/brilla", destination: "/clients/briya", permanent: true },
       // 301 redirects for old /en/ routes to new root routes
       {
         source: "/en/:path*",
