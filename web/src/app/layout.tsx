@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Syne, DM_Sans } from "next/font/google";
+import { Archivo, DM_Sans } from "next/font/google";
 import "./globals.css";
+import "./kit.css";
 import QuotePopup from "./components/QuotePopup";
 import CookieBanner from "./components/CookieBanner";
 
-const syne = Syne({
-  variable: "--font-syne",
+// Display face: Archivo, variable in weight and width (the "wdth" axis drives the expanded headlines).
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  axes: ["wdth"],
 });
 
 const dmSans = DM_Sans({
@@ -29,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${dmSans.variable}`}>
       <head>
         <link rel="canonical" href="https://lucaseo.com" />
         <Script
@@ -54,7 +56,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body>
+      <body id="top">
         {children}
         <QuotePopup />
         <CookieBanner />

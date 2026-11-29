@@ -26,39 +26,37 @@ export default async function BlogIndexPage() {
   return (
     <>
       <ServiceNav locale="en" />
-      <style>{`
-        .blog-hero { padding: 8rem 2rem 3rem; max-width: var(--container-max); margin: 0 auto; text-align: center; }
-        .blog-hero__tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-        .blog-hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em; margin-bottom: 1rem; text-wrap: balance; }
-        .blog-hero p { font-size: 1.0625rem; color: var(--muted); max-width: 560px; margin: 0 auto; line-height: 1.7; font-weight: 300; }
-        .blog-grid { max-width: var(--container-max); margin: 0 auto; padding: 1rem 2rem 6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .blog-empty { max-width: 600px; margin: 0 auto; padding: 2rem 2rem 6rem; text-align: center; color: var(--muted); }
-        @media (max-width: 860px) {
-          .blog-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 640px) {
-          .blog-hero { padding: 6rem 1.5rem 2.5rem; }
-          .blog-grid { grid-template-columns: 1fr; padding: 1rem 1.25rem 4rem; }
-        }
-      `}</style>
-
-      <section className="blog-hero">
-        <p className="blog-hero__tag">Blog</p>
-        <h1>Digital Marketing Blog by Lucaseo</h1>
-        <p>Straight-talking guides on getting found on Google, running profitable ads, and using AI to grow your business.</p>
+      <section className="k-hero k-hero--light">
+        <div className="k-hero__frame" style={{ minHeight: "min(62svh, 560px)" }}>
+          <span className="k-hero__label">Blog · {posts.length} {posts.length === 1 ? "article" : "articles"}</span>
+          <h1>
+            Notes on getting found,
+            <em>chosen and growing.</em>
+          </h1>
+          <div className="k-hero__row">
+            <p className="k-hero__lead">Straight-talking guides on getting found on Google, running profitable ads, and using AI to grow your business.</p>
+          </div>
+        </div>
       </section>
 
-      {posts.length > 0 ? (
-        <div className="blog-grid">
-          {posts.map((post) => (
-            <BlogCard key={post._id} post={post} />
-          ))}
-        </div>
-      ) : (
-        <div className="blog-empty">
-          <p>New articles are on their way — check back soon.</p>
-        </div>
-      )}
+      <section className="k-wrap k-section">
+        <style>{`
+          .blog-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+          .blog-list > :first-child { grid-column: 1 / -1; }
+          .blog-empty { text-align: center; color: var(--muted); padding: 3rem 0; }
+          @media (max-width: 900px) { .blog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+          @media (max-width: 600px) { .blog-list { grid-template-columns: minmax(0, 1fr); } }
+        `}</style>
+        {posts.length > 0 ? (
+          <div className="blog-list">
+            {posts.map((post, i) => (
+              <BlogCard key={post._id} post={post} featured={i === 0} />
+            ))}
+          </div>
+        ) : (
+          <p className="blog-empty">New articles are on their way. Check back soon.</p>
+        )}
+      </section>
 
       <ServiceCta locale="en" />
       <SiteFooter locale="en" />

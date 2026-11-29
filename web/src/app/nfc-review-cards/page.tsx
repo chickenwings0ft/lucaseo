@@ -57,7 +57,7 @@ export default function NfcReviewCardsPage() {
   return (
     <>
       <style>{`
-        .nfc-page { --ink: #04091a; }
+        .nfc-page { --ink: #071a3d; }
 
         .nfc-header {
           position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -78,16 +78,18 @@ export default function NfcReviewCardsPage() {
         .nfc-header__cta:active { transform: scale(0.96); }
 
         /* Hero */
+        .nfc-hero { margin: calc(var(--nav-height) + 12px) 12px 0; border-radius: 28px; isolation: isolate; }
+        @media (max-width: 900px) { .nfc-hero { margin: calc(var(--nav-height) + 8px) 8px 0; border-radius: 22px; } }
         .nfc-hero {
-          position: relative; min-height: 92vh; display: flex; align-items: center; overflow: hidden;
+          position: relative; min-height: calc(100svh - var(--nav-height) - 24px); display: flex; align-items: center; overflow: hidden;
           background: radial-gradient(ellipse 80% 60% at 75% 25%, rgba(0,74,173,0.4) 0%, transparent 65%), var(--ink);
-          padding: 6.5rem 1.5rem 3rem;
+          padding: 3.5rem 1.5rem 3rem;
         }
         .nfc-hero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 44px 44px; pointer-events: none; }
         .nfc-hero__in { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 2rem; align-items: center; text-align: left; }
-        .nfc-hero__badge { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #4d9aff; background: rgba(77,154,255,0.1); border: 1px solid rgba(77,154,255,0.25); padding: 0.375rem 0.875rem; border-radius: 999px; margin-bottom: 1.5rem; }
+        .nfc-hero__badge { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0; color: #4d9aff; background: rgba(77,154,255,0.1); border: 1px solid rgba(77,154,255,0.25); padding: 0.375rem 0.875rem; border-radius: 999px; margin-bottom: 1.5rem; }
         .nfc-hero__badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4dff9a; box-shadow: 0 0 8px #4dff9a; flex-shrink: 0; }
-        .nfc-hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.875rem, 3.4vw, 2.875rem); line-height: 1.15; letter-spacing: -0.03em; color: #fff; margin-bottom: 1.125rem; text-wrap: balance; }
+        .nfc-hero h1 { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.875rem, 3.4vw, 2.875rem); line-height: 1.15; letter-spacing: -0.03em; color: #fff; margin-bottom: 1.125rem; text-wrap: balance; }
         .nfc-hero h1 em { font-style: normal; color: #4d9aff; }
         .nfc-hero__lead { font-size: 1.0625rem; color: rgba(255,255,255,0.65); line-height: 1.6; font-weight: 300; max-width: 460px; margin-bottom: 1.75rem; }
         .nfc-hero__actions { display: flex; gap: 0.875rem; flex-wrap: wrap; }
@@ -104,7 +106,7 @@ export default function NfcReviewCardsPage() {
           .nfc-swatch:nth-child(2) .nfc-swatch__img { animation-delay: -2.2s; }
         }
 
-        .nfc-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.875rem 1.75rem; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9375rem; text-decoration: none; border-radius: var(--radius-sm); transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background 160ms var(--ease-out); }
+        .nfc-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.875rem 1.75rem; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9375rem; text-decoration: none; border-radius: 999px; transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background 160ms var(--ease-out); }
         @media (hover: hover) and (pointer: fine) { .nfc-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,74,173,0.45); background: var(--accent-hover); } }
         .nfc-btn:active { transform: scale(0.97); transition-duration: 100ms; }
         .nfc-btn--ghost { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; }
@@ -112,7 +114,7 @@ export default function NfcReviewCardsPage() {
 
         /* Section shell */
         .nfc-section { max-width: 1100px; margin: 0 auto; padding: 4.5rem 2rem; }
-        .nfc-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.875rem; text-align: center; }
+        .nfc-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0; color: var(--accent); margin-bottom: 0.875rem; text-align: center; }
         .nfc-h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.625rem, 3vw, 2.25rem); letter-spacing: -0.03em; line-height: 1.2; text-align: center; max-width: 700px; margin: 0 auto 0.875rem; text-wrap: balance; }
         .nfc-lead { font-size: 1rem; color: var(--muted); line-height: 1.6; font-weight: 300; text-align: center; max-width: 580px; margin: 0 auto 2.75rem; }
 
@@ -130,7 +132,7 @@ export default function NfcReviewCardsPage() {
         .nfc-seo .nfc-lead { color: rgba(255,255,255,0.6); }
         .nfc-seo__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; }
         .nfc-seo__stat { text-align: center; padding: 1.5rem 1rem; border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); background: rgba(255,255,255,0.03); }
-        .nfc-seo__stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 2rem; color: #4d9aff; margin-bottom: 0.375rem; }
+        .nfc-seo__stat b { display: block; font-family: var(--font-display); font-weight: 650; font-size: 2rem; color: #4d9aff; margin-bottom: 0.375rem; }
         .nfc-seo__stat p { font-size: 0.8125rem; color: rgba(255,255,255,0.6); line-height: 1.5; font-weight: 300; }
         .nfc-seo__cta { text-align: center; }
         .nfc-seo__cta a { color: #4d9aff; font-weight: 600; text-decoration: none; font-size: 0.9375rem; }
@@ -142,7 +144,7 @@ export default function NfcReviewCardsPage() {
         .nfc-swatch__img { width: 96px; height: 134px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; box-shadow: 0 14px 30px rgba(0,0,0,0.15); }
         .nfc-swatch__img--white { background: #fff; border: 1px solid var(--border); }
         .nfc-swatch__img--black { background: #111319; }
-        .nfc-swatch__g { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--accent); }
+        .nfc-swatch__g { font-family: var(--font-display); font-weight: 650; font-size: 1.5rem; color: var(--accent); }
         .nfc-swatch__stars { font-size: 0.5625rem; letter-spacing: 1px; color: #f5b301; }
         .nfc-swatch span.nfc-swatch__label { font-size: 0.875rem; font-weight: 600; color: var(--text); }
 

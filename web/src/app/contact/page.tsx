@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ServiceNav from "../components/ServiceNav";
 import SiteFooter from "../components/SiteFooter";
-import ContactForm from "./ContactForm";
+import EnContactSection from "../components/EnContactSection";
 
 export const metadata: Metadata = {
   title: "Contact Lucaseo — Free Marketing Audit | Gold Coast",
@@ -13,53 +13,26 @@ export default function ContactPage() {
   return (
     <>
       <ServiceNav locale="en" />
-      <style>{`
-        .contact-hero {
-          min-height: 100vh; display: flex; align-items: center; justify-content: center;
-          background: linear-gradient(135deg, #04091a 0%, #001a5e 100%);
-          padding: 8rem 1.5rem 4rem;
-        }
-        .contact-hero__in {
-          display: flex; flex-direction: column; align-items: center; gap: 2.5rem;
-          max-width: 1000px; width: 100%;
-        }
-        .contact-hero__copy { text-align: center; color: #fff; max-width: 480px; }
-        .contact-hero__tag {
-          font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-          color: #4dffb0; margin-bottom: 1rem;
-        }
-        .contact-hero__copy h1 {
-          font-family: var(--font-display), system-ui; font-weight: 800;
-          font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1rem;
-        }
-        .contact-hero__copy p { font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.65; margin-bottom: 2rem; }
-        .contact-hero__checks { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-        .contact-hero__checks span { font-size: 0.875rem; color: rgba(255,255,255,0.8); display: flex; align-items: center; gap: 0.375rem; }
-        .contact-hero__checks span b { color: #4dffb0; font-weight: 700; }
-      `}</style>
-
-      <section className="contact-hero">
-        <div className="contact-hero__in">
-          <div className="contact-hero__copy">
-            <div className="contact-hero__tag">Free consultation</div>
-            <h1>Let&apos;s talk about your business</h1>
-            <p>Tell us where you are and what you want to achieve. We&apos;ll analyse your situation and tell you exactly where you&apos;re losing customers online.</p>
-            <div className="contact-hero__checks">
-              {["100% free", "Reply within 24h", "No long contracts"].map((item) => (
-                <span key={item}><b>✓</b> {item}</span>
-              ))}
-            </div>
+      <section className="k-hero k-hero--light">
+        <div className="k-hero__frame" style={{ minHeight: "min(58svh, 520px)" }}>
+          <span className="k-hero__label">Free consultation · Reply within 24h</span>
+          <h1>
+            Let’s talk about
+            <em>your business.</em>
+          </h1>
+          <div className="k-hero__row">
+            <p className="k-hero__lead">Tell me where you are and what you want to achieve. I’ll analyse your situation and tell you exactly where you’re losing customers online.</p>
+            <a href="#contact" className="k-btn">
+              Go to the form
+              <span className="k-btn__dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" style={{ transform: "rotate(90deg)" }}><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>
+            </a>
           </div>
-
-          <ContactForm />
-
-          <noscript>
-            <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.875rem" }}>
-              Email us at <a href="mailto:hola@lucaseo.com" style={{ color: "#4d9aff" }}>hola@lucaseo.com</a>
-            </p>
-          </noscript>
         </div>
       </section>
+
+      <EnContactSection />
 
       <SiteFooter locale="en" />
     </>

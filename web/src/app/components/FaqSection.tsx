@@ -54,120 +54,82 @@ export default function FaqSection({ topic, faqs, title }: Props) {
     })),
   };
 
+  const heading = title ?? `Preguntas frecuentes sobre ${topic}`;
+
   return (
     <>
       <style>{`
-        .faq-module { max-width: 760px; margin: 0 auto; padding: 5rem 2.5rem; }
-        .faq-module__title {
-          font-family: var(--font-display), system-ui;
-          font-weight: 700;
-          font-size: clamp(1.875rem, 3vw, 2.75rem);
-          letter-spacing: -0.03em;
-          line-height: 1.1;
-          text-align: center;
-          margin-bottom: 3rem;
-          text-wrap: balance;
-        }
-        .faq-module details {
-          border-bottom: 1px solid rgba(0,74,173,0.1);
-          overflow: hidden;
-        }
-        .faq-module summary {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1rem;
-          padding: 1.5rem 0;
-          cursor: pointer;
-          list-style: none;
-          font-family: var(--font-display), system-ui;
-          font-weight: 700;
-          font-size: 1.0625rem;
-          color: var(--faq-question-color, #1a1a1a);
-          transition: color 0.2s;
-        }
-        .faq-module summary::-webkit-details-marker { display: none; }
-        .faq-module summary::marker { display: none; content: ""; }
-        .faq-module summary:hover { color: var(--accent); }
-        .faq-module__chevron {
-          width: 20px; height: 20px; flex-shrink: 0;
-          transition: transform 200ms var(--ease-in-out);
-          color: var(--accent);
-        }
-        .faq-module details[open] .faq-module__chevron { transform: rotate(180deg); }
-        .faq-module__answer {
-          padding: 0 0 1.5rem;
-          font-size: 0.9375rem;
-          color: var(--faq-answer-color, var(--muted));
-          line-height: 1.75;
-          font-weight: 300;
-          max-width: 640px;
-        }
-        .faq-module__cite {
-          margin-top: 0.875rem;
-          padding-left: 0.875rem;
-          border-left: 2px solid var(--accent);
-          font-style: italic;
-        }
-        .faq-module__cite a {
-          color: var(--accent);
-          font-style: normal;
-          font-weight: 500;
-          text-decoration: none;
-        }
-        .faq-module__cite a:hover { text-decoration: underline; }
-        @media (max-width: 600px) {
-          .faq-module { padding: 3rem 1.25rem; }
+        .faqm { max-width: 1280px; margin: 0 auto; padding: 6rem 2rem; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr); gap: 3rem 4rem; align-items: start; }
+        .faqm__side { position: sticky; top: 96px; }
+        .faqm__label { display: inline-flex; align-items: center; gap: 0.625rem; font-size: 0.8125rem; font-weight: 600; color: var(--brand); margin-bottom: 1.25rem; }
+        .faqm__label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(0,74,173,0.14); }
+        .faqm__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.875rem, 3.4vw, 2.875rem); line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance; }
+        .faqm__note { margin-top: 1.25rem; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); max-width: 32ch; }
+        .faqm__note a { color: var(--brand); font-weight: 600; }
+        .faqm__list { display: flex; flex-direction: column; gap: 8px; }
+        .faqm details { border-radius: 20px; background: var(--mist); transition: background-color 300ms var(--ease-out), color 300ms; }
+        .faqm details::details-content { block-size: 0; overflow: hidden; transition: block-size 450ms var(--ease-out), content-visibility 450ms allow-discrete; }
+        .faqm details[open]::details-content { block-size: auto; }
+        .faqm details[open] { background: var(--brand); color: #fff; }
+        .faqm summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.125rem 1.125rem 1.125rem 1.5rem; cursor: pointer; list-style: none; font-weight: 600; font-size: 1rem; line-height: 1.45; }
+        .faqm summary::-webkit-details-marker { display: none; }
+        .faqm summary::marker { content: ""; }
+        @media (hover: hover) and (pointer: fine) { .faqm details:not([open]) summary:hover { color: var(--brand); } .faqm details:not([open]):hover { background: var(--mist-deep); } }
+        .faqm__plus { position: relative; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: #fff; }
+        .faqm__plus::before, .faqm__plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 1px; background: var(--brand); transform: translate(-50%, -50%); transition: transform 350ms var(--ease-out); }
+        .faqm__plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+        .faqm details[open] .faqm__plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+        .faqm__answer { padding: 0 1.5rem 1.5rem; font-size: 0.9375rem; line-height: 1.7; color: rgba(255,255,255,0.86); max-width: 66ch; }
+        .faqm__cite { margin-top: 0.875rem; }
+        .faqm__cite a { display: inline-flex; align-items: center; gap: 0.375rem; color: #fff; font-weight: 600; text-decoration: none; padding: 0.4rem 0.875rem; border-radius: 999px; background: rgba(255,255,255,0.14); }
+        .faqm__cite a:hover { background: rgba(255,255,255,0.22); }
+        @media (max-width: 900px) {
+          .faqm { grid-template-columns: minmax(0, 1fr); padding: 4rem 1.25rem; gap: 2rem; }
+          .faqm__side { position: static; }
         }
       `}</style>
 
-      <section
-        className="faq-module"
-        itemScope
-        itemType="https://schema.org/FAQPage"
-      >
-        <h2 className="faq-module__title">
-          {title ?? `Preguntas frecuentes sobre ${topic}`}
-        </h2>
-        {faqs.map((f, i) => (
-          <details
-            key={i}
-            id={`faq-${slugify(f.q)}`}
-            ref={(el) => { detailsRefs.current[i] = el; }}
-            itemScope
-            itemProp="mainEntity"
-            itemType="https://schema.org/Question"
-            onToggle={(e) => {
-              if ((e.target as HTMLDetailsElement).open) handleToggle(i);
-            }}
-          >
-            <summary>
-              <span itemProp="name">{f.q}</span>
-              <svg className="faq-module__chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </summary>
-            <div
-              className="faq-module__answer"
+      <section className="faqm" itemScope itemType="https://schema.org/FAQPage">
+        <div className="faqm__side">
+          <span className="faqm__label">FAQ</span>
+          <h2 className="faqm__title">{heading}</h2>
+          <p className="faqm__note">
+            Can’t find your answer? <Link href="/contact">Ask me directly</Link>. I reply within 24 hours.
+          </p>
+        </div>
+        <div className="faqm__list">
+          {faqs.map((f, i) => (
+            <details
+              key={i}
+              id={`faq-${slugify(f.q)}`}
+              ref={(el) => {
+                detailsRefs.current[i] = el;
+              }}
               itemScope
-              itemProp="acceptedAnswer"
-              itemType="https://schema.org/Answer"
+              itemProp="mainEntity"
+              itemType="https://schema.org/Question"
+              onToggle={(e) => {
+                if ((e.target as HTMLDetailsElement).open) handleToggle(i);
+              }}
             >
-              <p itemProp="text">{f.a}</p>
-              {f.citeLink && (
-                <p className="faq-module__cite">
-                  <Link href={f.citeLink.href}>{f.citeLink.text} →</Link>
-                </p>
-              )}
-            </div>
-          </details>
-        ))}
+              <summary>
+                <span itemProp="name">{f.q}</span>
+                <span className="faqm__plus" aria-hidden="true" />
+              </summary>
+              <div className="faqm__answer" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
+                <p itemProp="text">{f.a}</p>
+                {f.citeLink && (
+                  <p className="faqm__cite">
+                    <Link href={f.citeLink.href}>{f.citeLink.text}</Link>
+                  </p>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }

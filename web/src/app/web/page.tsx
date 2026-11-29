@@ -6,6 +6,9 @@ import FreeConsultationCta from "../components/FreeConsultationCta";
 import ServiceAreaMap from "../components/ServiceAreaMap";
 import FaqSection from "../components/FaqSection";
 import ServiceHero from "../components/ServiceHero";
+import { FeatureBento, StatPair } from "../components/kit/Blocks";
+import { Icon } from "../components/kit/Icons";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Web Design & Development Australia — Lucaseo | Websites That Sell",
@@ -22,138 +25,123 @@ const webFaqs = [
   { q: "How do I request a quote?", a: "Contact us. Tell us what type of website you need and your goal. We send a detailed proposal: timeline, features, fixed price. No surprises." },
 ];
 
+const types = [
+  { icon: "target" as const, name: "Landing page", best: "Ads, campaigns and launches", text: "One goal. One message. One action." },
+  { icon: "layers" as const, name: "Corporate website", best: "Building trust before contact", text: "Services, case studies, team, value proposition." },
+  { icon: "cart" as const, name: "E-commerce", best: "Online sales", text: "A store that sells, not just a catalogue." },
+  { icon: "edit" as const, name: "Website with CMS", best: "Editable content", text: "You update your website without relying on a developer." },
+];
+
 export default function WebPage() {
   return (
     <>
       <ServiceNav locale="en" />
       <ServiceHero
-        eyebrow="Web Design"
-        title="Your website shouldn't explain who you are."
+        eyebrow="Web design"
+        title="Your website shouldn’t explain who you are."
         highlight="It should make someone want to work with you."
-        lead="A good website does three things fast: it understands you, it convinces you, and it moves you to act. That's why we don't start with design. We start with thinking about how your business actually sells."
+        lead="A good website does three things fast: it understands you, it convinces you, and it moves you to act. That’s why we don’t start with design. We start with thinking about how your business actually sells."
         cta1Text="I want a website that sells"
         cta1Href="/#contact"
+        cta2Text="See client work"
+        cta2Href="/clients"
         withVideo={true}
       />
 
-      <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "5rem 2.5rem" }}>
-        <section style={{ borderBottom: "1px solid rgba(0,74,173,0.1)", paddingBottom: "5rem" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>The problem</div>
-          <h2 style={{ fontFamily: "var(--font-display), system-ui", fontWeight: 700, fontSize: "clamp(1.875rem, 3vw, 2.75rem)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "1.25rem" }}>
-            A pretty website that doesn't convert is still an expensive website
-          </h2>
-          <p style={{ fontSize: "1.0625rem", color: "var(--muted)", maxWidth: "580px", lineHeight: 1.75, fontWeight: 300, marginBottom: "2rem" }}>
-            There are visually stunning websites where nobody knows what to do next. Endless menus. Corporate copy. Vague buttons. A homepage that reads like a boardroom deck. We do things differently.
-          </p>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", marginTop: "2rem" }}>
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent)", background: "rgba(0,74,173,0.08)", padding: "0.375rem 0.75rem", borderRadius: "4px", marginBottom: "1rem", display: "inline-block" }}>Speed</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>3 seconds max</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>53% of visitors leave if it takes longer. We build sites that load fast on mobile.</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent)", background: "rgba(0,74,173,0.08)", padding: "0.375rem 0.75rem", borderRadius: "4px", marginBottom: "1rem", display: "inline-block" }}>Conversion</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>+40% average improvement</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>With architecture and copy built to sell, not just exist.</p>
-            </div>
+      <section className="k-wrap k-section">
+        <div className="wp-problem">
+          <div>
+            <span className="k-label">The problem</span>
+            <h2 className="k-h2">
+              A pretty website that doesn’t convert
+              <span>is still an expensive website.</span>
+            </h2>
+            <p className="k-lead" style={{ marginTop: "1.5rem" }}>
+              There are visually stunning websites where nobody knows what to do next. Endless menus. Corporate copy. Vague buttons. A homepage that reads like a
+              boardroom deck. We do things differently.
+            </p>
           </div>
-        </section>
-
-        <section style={{ paddingTop: "5rem", borderBottom: "1px solid rgba(0,74,173,0.1)", paddingBottom: "5rem" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>What we build</div>
-          <h2 style={{ fontFamily: "var(--font-display), system-ui", fontWeight: 700, fontSize: "clamp(1.875rem, 3vw, 2.75rem)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "1.25rem" }}>
-            A website built to do business
-          </h2>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "2rem", marginTop: "2rem" }}>
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>🎨</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>UX/UI Design</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>So people understand quickly and browse without overthinking.</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>⚡</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>Performance</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>A slow website is an elegant way to lose customers.</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>🔍</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>SEO-first</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>Structure built for Google from the very start.</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>📱</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>Mobile-first</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>Your customer is probably visiting from their phone.</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>🔒</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>Security</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>Good code, good practices, a solid foundation.</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>📈</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>Conversion</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>Every page has a purpose and a goal.</p>
-            </div>
+          <div className="wp-device k-reveal">
+            <Image src="/mockup-seo.png" alt="A fast mobile website showing in Google results" width={1024} height={1536} sizes="(min-width: 900px) 30vw, 70vw" />
           </div>
-        </section>
+        </div>
+        <div style={{ marginTop: "3rem" }}>
+          <StatPair
+            items={[
+              { value: "3s", title: "Speed: three seconds, max", text: "53% of visitors leave if it takes longer. We build sites that load fast on mobile.", tone: "dark" },
+              { value: "+40%", title: "Conversion: average improvement", text: "With architecture and copy built to sell, not just exist.", tone: "brand" },
+            ]}
+          />
+        </div>
+      </section>
 
-        <section style={{ paddingTop: "5rem" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>Types of website</div>
-          <h2 style={{ fontFamily: "var(--font-display), system-ui", fontWeight: 700, fontSize: "clamp(1.875rem, 3vw, 2.75rem)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "1.25rem" }}>
-            Not every website needs the same thing
-          </h2>
+      <FeatureBento
+        label="What we build"
+        title="A website built"
+        muted="to do business."
+        sub="Six things every site we launch gets, whatever its size."
+        items={[
+          { icon: "design", title: "UX/UI design", text: "So people understand quickly and browse without overthinking." },
+          { icon: "speed", title: "Performance", text: "A slow website is an elegant way to lose customers." },
+          { icon: "search", title: "SEO-first", text: "Structure built for Google from the very start." },
+          { icon: "mobile", title: "Mobile-first", text: "Your customer is probably visiting from their phone." },
+          { icon: "lock", title: "Security", text: "Good code, good practices, a solid foundation." },
+          { icon: "chart", title: "Conversion", text: "Every page has a purpose and a goal." },
+        ]}
+      />
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", marginTop: "2rem" }}>
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <h3 style={{ fontWeight: 700, fontSize: "1.125rem", marginBottom: "0.5rem", color: "var(--accent)" }}>Landing Page</h3>
-              <p style={{ fontSize: "0.8125rem", color: "var(--accent)", marginBottom: "1rem", fontWeight: 500 }}>Best for: Ads, campaigns and launches</p>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>One goal. One message. One action.</p>
+      <section className="k-band">
+        <div className="k-wrap k-section k-on-dark">
+          <div className="k-head">
+            <div>
+              <span className="k-label">Types of website</span>
+              <h2 className="k-h2">
+                Not every website
+                <span>needs the same thing.</span>
+              </h2>
             </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <h3 style={{ fontWeight: 700, fontSize: "1.125rem", marginBottom: "0.5rem", color: "var(--accent)" }}>Corporate Website</h3>
-              <p style={{ fontSize: "0.8125rem", color: "var(--accent)", marginBottom: "1rem", fontWeight: 500 }}>Best for: Building trust before contact</p>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>Services, case studies, team, value proposition.</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <h3 style={{ fontWeight: 700, fontSize: "1.125rem", marginBottom: "0.5rem", color: "var(--accent)" }}>E-commerce</h3>
-              <p style={{ fontSize: "0.8125rem", color: "var(--accent)", marginBottom: "1rem", fontWeight: 500 }}>Best for: Online sales</p>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>A store that sells, not just a catalogue.</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <h3 style={{ fontWeight: 700, fontSize: "1.125rem", marginBottom: "0.5rem", color: "var(--accent)" }}>Website with CMS</h3>
-              <p style={{ fontSize: "0.8125rem", color: "var(--accent)", marginBottom: "1rem", fontWeight: 500 }}>Best for: Editable content</p>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>You update your website without relying on a developer.</p>
-            </div>
+            <p>Tell us the goal and we’ll recommend the smallest site that reaches it.</p>
           </div>
-        </section>
-      </div>
+          <div className="wp-types">
+            {types.map((t) => (
+              <article key={t.name} className="wp-type k-reveal">
+                <span className="k-icon">
+                  <Icon name={t.icon} />
+                </span>
+                <h3>{t.name}</h3>
+                <p>{t.text}</p>
+                <span className="wp-type__best">Best for: {t.best}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <FaqSection topic="web design and development" faqs={webFaqs} title="Frequently asked questions about web design" />
 
-      <ServiceAreaMap
-        eyebrow="Service Area · Web Design"
-        title={<>Wherever you are on the <em>Gold Coast</em>, we&apos;ve got your website covered.</>}
-      />
+      <ServiceAreaMap eyebrow="Service area · Web design" title={<>Wherever you are on the <em>Gold Coast</em>, we&apos;ve got your website covered.</>} />
 
-      <FreeConsultationCta />
+      <div style={{ paddingTop: "4rem" }}>
+        <FreeConsultationCta />
+      </div>
 
-      <ServiceCta
-        title="Does your website represent the business you have today?"
-        body="If the answer is 'kind of'... we've got work to do."
-        locale="en"
-      />
+      <ServiceCta title="Does your website represent the business you have today?" body="If the answer is ‘kind of’, we’ve got work to do." locale="en" />
       <SiteFooter locale="en" />
+      <style>{`
+        .wp-problem { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); gap: 3rem; align-items: center; }
+        .wp-device { position: relative; aspect-ratio: 4 / 4.2; border-radius: var(--radius-2xl); overflow: hidden; background: radial-gradient(90% 90% at 50% 100%, #2f6bff, var(--brand) 45%, var(--ink)); }
+        .wp-device img { position: absolute; left: 50%; bottom: -38%; width: 62%; height: auto; transform: translateX(-50%) rotate(-6deg); }
+        .wp-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .wp-type { display: flex; flex-direction: column; border-radius: var(--radius-xl); padding: 1.75rem; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); transition: background-color 250ms; }
+        .wp-type .k-icon { background: rgba(255,255,255,0.1); color: #fff; }
+        .wp-type h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+        .wp-type p { font-size: 0.9375rem; line-height: 1.6; color: rgba(255,255,255,0.7); margin-bottom: 1.75rem; }
+        .wp-type__best { margin-top: auto; align-self: flex-start; font-size: 0.75rem; font-weight: 600; padding: 0.4rem 0.75rem; border-radius: 10px; line-height: 1.4; background: #fff; color: var(--brand); }
+        @media (hover: hover) and (pointer: fine) { .wp-type:hover { background: rgba(255,255,255,0.1); } }
+        @media (max-width: 1080px) { .wp-types { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 900px) { .wp-problem { grid-template-columns: minmax(0, 1fr); } .wp-device { aspect-ratio: 16 / 11; } .wp-device img { width: 42%; bottom: -60%; } }
+        @media (max-width: 560px) { .wp-types { grid-template-columns: minmax(0, 1fr); } }
+      `}</style>
     </>
   );
 }

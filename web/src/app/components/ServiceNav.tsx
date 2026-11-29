@@ -17,11 +17,18 @@ const esLinks = [
 
 const enLinks = [
   { href: "/seo", label: "SEO" },
-  { href: "/sem", label: "SEM" },
+  { href: "/sem", label: "Ads" },
   { href: "/social-media", label: "Social" },
   { href: "/web", label: "Web" },
   { href: "/ai", label: "AI" },
   { href: "/blog", label: "Blog" },
+];
+
+const enMobileExtra = [
+  { href: "/ai-automation-gold-coast", label: "AI automation" },
+  { href: "/nfc-review-cards", label: "NFC review cards" },
+  { href: "/clients", label: "Clients" },
+  { href: "/about", label: "About Lucas" },
 ];
 
 export default function ServiceNav({ locale = "en" }: { locale?: Locale }) {
@@ -30,156 +37,167 @@ export default function ServiceNav({ locale = "en" }: { locale?: Locale }) {
   const home = locale === "en" ? "/" : "/es";
   const ctaLabel = locale === "en" ? "Let's talk" : "Hablemos";
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (open) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
-    return () => { document.body.style.overflow = ""; };
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  // Close the mobile menu after navigating.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  // Hide on scroll down, reveal on scroll up.
+  useEffect(() => {
+    let last = window.scrollY;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 24);
+        if (Math.abs(y - last) > 6) {
+          setHidden(y > last && y > 240);
+          last = y;
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const mobileLinks = locale === "en" ? [...links, ...enMobileExtra] : links;
 
   return (
     <>
       <style>{`
-        .site-nav {
-          position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-          display: flex; align-items: center; justify-content: space-between;
-          height: 68px; padding: 0 2rem;
-          background: rgba(255,255,255,0.92);
-          backdrop-filter: saturate(180%) blur(20px);
-          -webkit-backdrop-filter: saturate(180%) blur(20px);
-          border-bottom: 1px solid rgba(10,15,30,0.07);
+        .snav {
+          position: fixed; z-index: 100; top: 10px; left: 50%;
+          width: min(1280px, calc(100% - 24px)); height: 56px;
+          display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+          padding: 0 0.4375rem 0 1rem; border-radius: 999px;
+          background: rgba(255,255,255,0.72);
+          -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+          box-shadow: inset 0 0 0 1px rgba(7,26,61,0.07);
+          transform: translate(-50%, 0);
+          transition: transform 420ms var(--ease-out), box-shadow 300ms, background-color 300ms;
         }
-        .site-nav__logo { display: flex; align-items: center; flex-shrink: 0; }
-        .site-nav__right { display: flex; align-items: center; gap: 2rem; }
-        .site-nav__links { list-style: none; display: flex; align-items: center; gap: 1.75rem; margin: 0; padding: 0; }
-        .site-nav__link {
-          color: var(--muted); text-decoration: none;
-          font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em;
-          transition: color 0.18s ease;
-        }
-        .site-nav__link:hover { color: var(--text); }
-        .site-nav__link--active { color: var(--text); }
-        .site-nav__cta {
-          display: inline-flex; align-items: center;
-          height: 36px; padding: 0 1.125rem;
-          background: var(--accent); color: #fff;
-          font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em;
-          text-decoration: none; border-radius: 999px;
-          transition: background 160ms var(--ease-out), transform 160ms var(--ease-out);
-        }
-        .site-nav__cta:active { transform: scale(0.96); transition-duration: 100ms; }
-        @media (hover: hover) and (pointer: fine) {
-          .site-nav__cta:hover { background: var(--accent-hover); }
-        }
+        .snav--scrolled { background: rgba(255,255,255,0.86); box-shadow: inset 0 0 0 1px rgba(7,26,61,0.07), 0 10px 40px rgba(7,26,61,0.08); }
+        .snav--hidden { transform: translate(-50%, calc(-100% - 20px)); }
+        .snav--open { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        .snav--open .snav__logo img { filter: brightness(0) invert(1); }
+        .snav--open .snav__burger { background: #fff; }
+        .snav--open .snav__burger span { background: var(--ink); }
+        .snav__logo { display: flex; align-items: center; flex-shrink: 0; }
+        .snav__links { list-style: none; display: flex; align-items: center; gap: 0.125rem; margin: 0; padding: 0; position: absolute; left: 50%; transform: translateX(-50%); }
+        .snav__link { display: inline-flex; align-items: center; height: 36px; padding: 0 0.875rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 180ms, background-color 180ms; }
+        .snav__link--active { color: var(--text); background: var(--mist); }
+        @media (hover: hover) and (pointer: fine) { .snav__link:hover { color: var(--text); background: rgba(238,242,248,0.8); } }
+        .snav__cta { display: inline-flex; align-items: center; gap: 0.625rem; height: 42px; padding: 0 0.3125rem 0 1.125rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: transform 160ms var(--ease-out), box-shadow 250ms; }
+        .snav__cta-dot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand); transition: transform 300ms var(--ease-out); }
+        .snav__cta:active { transform: scale(0.96); }
+        @media (hover: hover) and (pointer: fine) { .snav__cta:hover { box-shadow: 0 10px 24px rgba(7,26,61,0.2); } .snav__cta:hover .snav__cta-dot { transform: rotate(45deg); } }
+        .snav__burger { display: none; position: relative; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; }
+        .snav__burger span { position: absolute; left: 14px; right: 14px; height: 1.75px; border-radius: 2px; background: #fff; transition: transform 300ms var(--ease-out), opacity 200ms; }
+        .snav__burger span:nth-child(1) { top: 17px; }
+        .snav__burger span:nth-child(2) { top: 25px; }
+        .snav__burger--open span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+        .snav__burger--open span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
 
-        .site-nav__burger {
-          display: none;
-          flex-direction: column; justify-content: center; align-items: center;
-          width: 40px; height: 40px; gap: 5px;
-          background: none; border: none; cursor: pointer; padding: 0;
-        }
-        .site-nav__burger span {
-          display: block; width: 22px; height: 2px;
-          background: var(--text); border-radius: 2px;
-          transition: transform 0.25s ease, opacity 0.25s ease;
-        }
-        .site-nav__burger--open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .site-nav__burger--open span:nth-child(2) { opacity: 0; }
-        .site-nav__burger--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        .smenu { position: fixed; inset: 0; z-index: 99; display: flex; flex-direction: column; justify-content: space-between; padding: 88px 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; overflow-y: auto;
+          clip-path: circle(0% at calc(100% - 40px) 38px); visibility: hidden;
+          transition: clip-path 600ms var(--ease-in-out), visibility 0s linear 600ms; }
+        .smenu--open { clip-path: circle(150% at calc(100% - 40px) 38px); visibility: visible; transition: clip-path 650ms var(--ease-in-out), visibility 0s; }
+        .smenu__list { list-style: none; margin: 0; padding: 0; }
+        .smenu__list li { border-bottom: 1px solid rgba(255,255,255,0.1); opacity: 0; transform: translateY(16px); transition: opacity 300ms, transform 500ms var(--ease-out); }
+        .smenu--open .smenu__list li { opacity: 1; transform: none; transition-delay: calc(180ms + var(--i) * 45ms); }
+        .smenu__link { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 6.4vw, 2.25rem); letter-spacing: -0.04em; }
+        .smenu__link--active { color: #8fb4ff; }
+        .smenu__link svg { opacity: 0.4; }
+        .smenu__foot { display: flex; flex-direction: column; gap: 1rem; padding-top: 2rem; opacity: 0; transition: opacity 400ms; }
+        .smenu--open .smenu__foot { opacity: 1; transition-delay: 500ms; }
+        .smenu__cta { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 56px; padding: 0 0.375rem 0 1.5rem; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font-family: var(--font-body); font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .smenu__cta .snav__cta-dot { width: 44px; height: 44px; color: #fff; }
+        .smenu__mail { color: rgba(255,255,255,0.6); font-size: 0.875rem; text-decoration: none; text-align: center; }
 
-        .site-nav__mobile {
-          display: flex;
-          position: fixed; inset: 0; top: 68px; z-index: 99;
-          background: rgba(255,255,255,0.98);
-          backdrop-filter: blur(16px);
-          flex-direction: column;
-          padding: 2rem 1.5rem;
-          gap: 0;
-          overflow-y: auto;
-          opacity: 0;
-          transform: translateY(-8px);
-          visibility: hidden;
-          pointer-events: none;
-          transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s linear 200ms;
+        @media (max-width: 960px) {
+          .snav { height: 56px; }
+          .snav__links, .snav__cta { display: none; }
+          .snav__burger { display: block; }
         }
-        .site-nav__mobile--open {
-          opacity: 1;
-          transform: translateY(0);
-          visibility: visible;
-          pointer-events: auto;
-          transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s linear 0s;
-        }
-        .site-nav__mobile-link {
-          display: block; padding: 1rem 0;
-          font-size: 1.25rem; font-weight: 600; color: var(--text);
-          text-decoration: none;
-          border-bottom: 1px solid rgba(0,74,173,0.08);
-          transition: color 0.18s;
-        }
-        .site-nav__mobile-link:hover { color: var(--accent); }
-        .site-nav__mobile-link--active { color: var(--accent); }
-        .site-nav__mobile-cta {
-          display: flex; align-items: center; justify-content: center;
-          margin-top: 2rem; padding: 1rem;
-          background: var(--accent); color: #fff;
-          font-size: 1rem; font-weight: 600;
-          text-decoration: none; border-radius: 8px;
-        }
-
-        @media (max-width: 860px) {
-          .site-nav { height: 60px; padding: 0 1.25rem; }
-          .site-nav__links { display: none; }
-          .site-nav__cta { display: none; }
-          .site-nav__burger { display: flex; }
-          .site-nav__mobile { top: 60px; }
+        @media (prefers-reduced-motion: reduce) {
+          .snav, .smenu, .smenu__list li, .smenu__foot { transition: none; }
         }
       `}</style>
 
-      <nav className="site-nav">
-        <Link href={home} className="site-nav__logo" aria-label="Lucaseo — inicio">
-          <Image src="/logo.png" alt="Lucaseo — Gold Coast SEO Specialist" title="Lucaseo — Gold Coast Organic SEO" width={60} height={60} priority style={{ width: "auto", height: "48px" }} />
+      <nav className={`snav${scrolled ? " snav--scrolled" : ""}${hidden && !open ? " snav--hidden" : ""}${open ? " snav--open" : ""}`} aria-label="Main">
+        <Link href={home} className="snav__logo" aria-label="Lucaseo — home">
+          <Image src="/logo.png" alt="Lucaseo" width={60} height={60} priority style={{ width: "auto", height: "38px" }} />
         </Link>
 
-        <div className="site-nav__right">
-          <ul className="site-nav__links">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className={`site-nav__link${pathname.startsWith(l.href) ? " site-nav__link--active" : ""}`}
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <PrefillQuoteButton message="" className="site-nav__cta">{ctaLabel}</PrefillQuoteButton>
+        <ul className="snav__links">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className={`snav__link${isActive(l.href) ? " snav__link--active" : ""}`} aria-current={isActive(l.href) ? "page" : undefined}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          <button
-            className={`site-nav__burger${open ? " site-nav__burger--open" : ""}`}
-            onClick={() => setOpen(o => !o)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            <span /><span /><span />
-          </button>
-        </div>
+        <PrefillQuoteButton message="" className="snav__cta">
+          {ctaLabel}
+          <span className="snav__cta-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </span>
+        </PrefillQuoteButton>
+
+        <button
+          className={`snav__burger${open ? " snav__burger--open" : ""}`}
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="site-menu"
+        >
+          <span />
+          <span />
+        </button>
       </nav>
 
-      <div className={`site-nav__mobile${open ? " site-nav__mobile--open" : ""}`}>
-        {links.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className={`site-nav__mobile-link${pathname.startsWith(l.href) ? " site-nav__mobile-link--active" : ""}`}
-          >
-            {l.label}
-          </Link>
-        ))}
-        <div onClick={() => setOpen(false)}>
-          <PrefillQuoteButton message="" className="site-nav__mobile-cta">{ctaLabel}</PrefillQuoteButton>
+      <div id="site-menu" className={`smenu${open ? " smenu--open" : ""}`} aria-hidden={!open}>
+        <ul className="smenu__list">
+          {mobileLinks.map((l, i) => (
+            <li key={l.href} style={{ "--i": i } as React.CSSProperties}>
+              <Link href={l.href} className={`smenu__link${isActive(l.href) ? " smenu__link--active" : ""}`} tabIndex={open ? 0 : -1}>
+                {l.label}
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="smenu__foot">
+          <div onClick={() => setOpen(false)}>
+            <PrefillQuoteButton message="" className="smenu__cta">
+              {ctaLabel}
+              <span className="snav__cta-dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>
+            </PrefillQuoteButton>
+          </div>
+          <a className="smenu__mail" href="mailto:hola@lucaseo.com" tabIndex={open ? 0 : -1}>
+            hola@lucaseo.com
+          </a>
         </div>
       </div>
     </>

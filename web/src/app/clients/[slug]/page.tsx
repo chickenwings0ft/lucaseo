@@ -46,10 +46,11 @@ export default async function ClientCaseStudyPage({ params }: Props) {
           --hairline: rgba(0,74,173,0.08);
         }
 
-        .cs-hero { padding: 9rem 2rem 4rem; background: linear-gradient(168deg, #f0f5ff 0%, #ffffff 68%); border-bottom: 1px solid var(--hairline); }
+        .cs-hero { margin: calc(var(--nav-height) + 12px) 12px 0; padding: 6rem 2rem 4.5rem; border-radius: 28px; background: radial-gradient(90% 120% at 100% 0%, #dbe6ff 0%, rgba(219,230,255,0) 55%), linear-gradient(180deg, #f6f8fc, #eef2f8); }
         .cs-hero-in { max-width: 800px; margin: 0 auto; }
-        .cs-eyebrow { font-size: 0.75rem; font-weight: 600; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.5rem; }
-        .cs-hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+        .cs-eyebrow { display: inline-flex; align-items: center; gap: 0.625rem; font-size: 0.8125rem; font-weight: 600; color: var(--text); padding: 0.45rem 0.9rem 0.45rem 0.75rem; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--border); margin-bottom: 1.75rem; }
+        .cs-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #1a9d5c; }
+        .cs-hero h1 { font-family: var(--font-display); font-weight: 700; font-variation-settings: "wdth" 110; font-size: clamp(3.5rem, 10vw, 8rem); line-height: 0.9; letter-spacing: -0.06em; margin-bottom: 1.25rem; }
         .cs-tagline { font-size: 1.125rem; color: var(--muted); line-height: 1.7; max-width: 620px; margin-bottom: 1.5rem; }
         .cs-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
         .cs-tag { font-size: 0.75rem; font-weight: 600; color: var(--accent); background: rgba(0,74,173,0.08); padding: 0.3rem 0.875rem; border-radius: 999px; }
@@ -58,15 +59,15 @@ export default async function ClientCaseStudyPage({ params }: Props) {
 
         /* ── Showcase (top-of-page product/website proof) ── */
         .cs-showcase { max-width: 1000px; margin: 0 auto; padding: 3.5rem 2rem 1rem; }
-        .cs-showcase-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; text-align: center; }
-        .cs-showcase h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.125rem); letter-spacing: -0.03em; text-align: center; margin-bottom: 2rem; }
+        .cs-showcase-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: 0.75rem; text-align: center; }
+        .cs-showcase h2 { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.5rem, 3vw, 2.125rem); letter-spacing: -0.03em; text-align: center; margin-bottom: 2rem; }
 
         /* ── Body sections ── */
         .cs-page { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
         .cs-section { padding: 3.5rem 0; border-bottom: 1px solid var(--hairline); }
         .cs-section:last-child { border-bottom: none; }
-        .cs-tag-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-        .cs-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.4vw, 2.125rem); letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1.125rem; }
+        .cs-tag-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: 1rem; }
+        .cs-h2 { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.5rem, 3.4vw, 2.125rem); letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1.125rem; }
         .cs-p { font-size: 1.0625rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
         .cs-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem; }
         .cs-list-item { display: flex; gap: 0.875rem; align-items: flex-start; font-size: 1.0625rem; color: var(--text); line-height: 1.7; }
@@ -87,8 +88,8 @@ export default async function ClientCaseStudyPage({ params }: Props) {
 
         .cs-embed { background: var(--ink); padding: 4rem 2rem; }
         .cs-embed-in { max-width: 900px; margin: 0 auto; }
-        .cs-embed-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #4d9aff; margin-bottom: 1rem; }
-        .cs-embed h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3vw, 2rem); color: #fff; letter-spacing: -0.02em; margin-bottom: 1rem; }
+        .cs-embed-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: #4d9aff; margin-bottom: 1rem; }
+        .cs-embed h2 { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.5rem, 3vw, 2rem); color: #fff; letter-spacing: -0.02em; margin-bottom: 1rem; }
         .cs-embed p { font-size: 0.9375rem; color: rgba(255,255,255,0.65); margin-bottom: 1.5rem; line-height: 1.7; }
         .cs-embed-frame-wrap { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #fff; }
         .cs-embed-frame-wrap iframe { display: block; width: 100%; height: 640px; border: 0; }
@@ -96,7 +97,7 @@ export default async function ClientCaseStudyPage({ params }: Props) {
         .cs-embed-fallback:hover { text-decoration: underline; }
 
         .cs-others { max-width: 1000px; margin: 0 auto; padding: 3.5rem 2rem 5rem; }
-        .cs-others-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; }
+        .cs-others-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: 1.25rem; }
         .cs-others-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
         .cs-other-card { display: block; border: 1px solid var(--card-border); border-radius: 10px; padding: 1.25rem 1.5rem; text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.2s; }
         .cs-other-card:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -104,7 +105,7 @@ export default async function ClientCaseStudyPage({ params }: Props) {
         .cs-other-industry { font-size: 0.8125rem; color: var(--muted); }
 
         @media (max-width: 640px) {
-          .cs-hero { padding: 7rem 1.25rem 3rem; }
+          .cs-hero { margin: calc(var(--nav-height) + 8px) 8px 0; padding: 3.5rem 1.25rem 2.5rem; border-radius: 22px; }
           .cs-page, .cs-embed, .cs-others, .cs-showcase { padding-left: 1.25rem; padding-right: 1.25rem; }
           .cs-embed-frame-wrap iframe { height: 520px; }
           .cs-others-grid { grid-template-columns: 1fr; }

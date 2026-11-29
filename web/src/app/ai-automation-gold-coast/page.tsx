@@ -112,7 +112,7 @@ export default function AiAutomationGoldCoastPage() {
            Shared design tokens & primitives — matches /seo
            ══════════════════════════════════════════════ */
         .aig-page, .aig-hero, .aig-bar {
-          --ink: #04091a;
+          --ink: #071a3d;
           --accent-hover: #0057cc;
           --accent-light: #4d9aff;
           --success: #4dff9a;
@@ -122,8 +122,8 @@ export default function AiAutomationGoldCoastPage() {
           --hairline: rgba(0,74,173,0.08);
         }
 
-        .seo-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-        .seo-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.625rem, 5vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.14; margin-bottom: 1.125rem; text-wrap: balance; color: var(--text); }
+        .seo-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: 1rem; }
+        .seo-h2 { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.625rem, 5vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.14; margin-bottom: 1.125rem; text-wrap: balance; color: var(--text); }
         .seo-lead { font-size: clamp(0.9375rem, 2vw, 1.0625rem); color: var(--muted); max-width: 620px; line-height: 1.75; font-weight: 300; margin-bottom: 2rem; }
         .seo-tile { background: var(--surface); border: 1px solid var(--card-border); border-radius: 12px; transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
         .seo-tile:hover { transform: translateY(-3px); border-color: var(--card-border-hover); box-shadow: 0 12px 28px rgba(0,74,173,0.1); }
@@ -137,14 +137,16 @@ export default function AiAutomationGoldCoastPage() {
         }
 
         /* ── Hero ── */
-        .aig-hero { position: relative; background: var(--ink); overflow: hidden; padding: 6.5rem 1.25rem 4rem; }
+        .aig-hero { margin: calc(var(--nav-height) + 12px) 12px 0; border-radius: 28px; isolation: isolate; }
+        @media (max-width: 900px) { .aig-hero { margin: calc(var(--nav-height) + 8px) 8px 0; border-radius: 22px; } }
+        .aig-hero { position: relative; background: var(--ink); overflow: hidden; padding: 4rem 1.25rem 4rem; }
         .aig-hero__bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0,74,173,0.2) 0%, transparent 70%); pointer-events: none; }
         .aig-hero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 44px 44px; pointer-events: none; }
         .aig-hero__inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 3rem; align-items: center; text-align: center; }
         .aig-hero__copy { width: 100%; }
-        .aig-hero__badge { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-light); background: rgba(77,154,255,0.1); border: 1px solid rgba(77,154,255,0.25); padding: 0.375rem 0.875rem; border-radius: 999px; margin-bottom: 1.5rem; }
+        .aig-hero__badge { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0; color: var(--accent-light); background: rgba(77,154,255,0.1); border: 1px solid rgba(77,154,255,0.25); padding: 0.375rem 0.875rem; border-radius: 999px; margin-bottom: 1.5rem; }
         .aig-hero__badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); flex-shrink: 0; }
-        .aig-hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; color: #fff; margin: 0 auto 1.25rem; text-wrap: balance; max-width: 780px; }
+        .aig-hero h1 { font-family: var(--font-display); font-weight: 650; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; color: #fff; margin: 0 auto 1.25rem; text-wrap: balance; max-width: 780px; }
         .aig-hero__lead { font-size: clamp(1rem, 2.2vw, 1.125rem); color: rgba(255,255,255,0.65); line-height: 1.7; font-weight: 300; max-width: 560px; margin: 0 auto 2rem; }
         .aig-hero__actions { display: flex; gap: 0.875rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2.5rem; }
         .aig-hero__visual-wrap { width: 100%; }
@@ -155,7 +157,7 @@ export default function AiAutomationGoldCoastPage() {
           .aig-hero__actions, .aig-hero__trust, .aig-hero__badge { justify-content: flex-start; }
           .aig-hero__visual-wrap { flex: 0 0 48%; max-width: 560px; }
         }
-        .aig-hero__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 1.75rem; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9375rem; text-decoration: none; border-radius: 8px; border: none; cursor: pointer; transition: background 0.2s; }
+        .aig-hero__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 1.75rem; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9375rem; text-decoration: none; border-radius: 999px; border: none; cursor: pointer; transition: background 0.2s; }
         .aig-hero__btn:hover { background: var(--accent-hover); }
         .aig-hero__btn--ghost { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; }
         .aig-hero__btn--ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
@@ -247,7 +249,7 @@ export default function AiAutomationGoldCoastPage() {
         /* ── Methodology ── */
         .aig-meth-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; }
         .aig-meth-step { display: flex; gap: 1rem; align-items: flex-start; }
-        .aig-meth-num { font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; color: var(--accent-light); flex-shrink: 0; width: 40px; }
+        .aig-meth-num { font-family: var(--font-display); font-weight: 650; font-size: 1.125rem; color: var(--accent-light); flex-shrink: 0; width: 40px; }
         .aig-meth-name { font-weight: 700; font-size: 0.9375rem; color: var(--text); margin-bottom: 0.25rem; }
         .aig-meth-desc { font-size: 0.8375rem; color: var(--muted); line-height: 1.6; }
         @media (min-width: 700px) { .aig-meth-grid { grid-template-columns: repeat(2, 1fr); column-gap: 2rem; row-gap: 2rem; } }
@@ -255,7 +257,7 @@ export default function AiAutomationGoldCoastPage() {
         /* ── Human control ladder ── */
         .aig-control { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
         .aig-control__level { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.25rem 1.5rem; border-radius: 10px; border: 1px solid var(--card-border); }
-        .aig-control__tag { font-family: var(--font-display); font-weight: 800; font-size: 0.75rem; letter-spacing: 0.08em; flex-shrink: 0; width: 110px; padding: 0.375rem 0; }
+        .aig-control__tag { font-family: var(--font-display); font-weight: 650; font-size: 0.75rem; letter-spacing: 0.08em; flex-shrink: 0; width: 110px; padding: 0.375rem 0; }
         .aig-control__level:nth-child(1) { background: rgba(77,255,154,0.06); }
         .aig-control__level:nth-child(1) .aig-control__tag { color: #1a9d5c; }
         .aig-control__level:nth-child(2) { background: rgba(0,74,173,0.05); }
@@ -273,7 +275,7 @@ export default function AiAutomationGoldCoastPage() {
         .aig-price-card--highlight { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
         .aig-price-card__badge { position: absolute; top: -12px; left: 1.75rem; background: var(--accent); color: #fff; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; }
         .aig-price-card__name { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; margin-bottom: 0.5rem; color: var(--text); }
-        .aig-price-card__amount { font-family: var(--font-display); font-weight: 800; font-size: 2rem; color: var(--text); letter-spacing: -0.02em; }
+        .aig-price-card__amount { font-family: var(--font-display); font-weight: 650; font-size: 2rem; color: var(--text); letter-spacing: -0.02em; }
         .aig-price-card__note { font-size: 0.75rem; color: var(--muted); margin-bottom: 1rem; }
         .aig-price-card__desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
         .aig-price-card__includes { list-style: none; padding: 0; margin: 0 0 1.75rem; display: flex; flex-direction: column; gap: 0.625rem; flex-grow: 1; }
@@ -288,7 +290,7 @@ export default function AiAutomationGoldCoastPage() {
         .aig-audit__list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: 1fr; gap: 1rem; }
         .aig-audit__list li { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.9375rem; color: rgba(255,255,255,0.85); line-height: 1.6; }
         .aig-audit__list li::before { content: '✓'; color: var(--success); font-weight: 700; flex-shrink: 0; }
-        .aig-audit__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 2rem; background: #fff; color: var(--ink); font-weight: 700; font-size: 0.9375rem; border-radius: 8px; border: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+        .aig-audit__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 2rem; background: #fff; color: var(--ink); font-weight: 700; font-size: 0.9375rem; border-radius: 999px; border: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
         .aig-audit__btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.3); }
         @media (min-width: 700px) { .aig-audit__list { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 900px) { .aig-audit { padding: 3rem; } }
@@ -296,9 +298,9 @@ export default function AiAutomationGoldCoastPage() {
         /* ── Final CTA ── */
         .aig-final { background: var(--accent); padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 2.5rem); text-align: center; }
         .aig-final__in { max-width: 640px; margin: 0 auto; }
-        .aig-final__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem,4vw,2.75rem); color: #fff; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1.25rem; text-wrap: balance; }
+        .aig-final__title { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.75rem,4vw,2.75rem); color: #fff; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1.25rem; text-wrap: balance; }
         .aig-final__body { font-size: 1.0625rem; color: rgba(255,255,255,0.85); margin-bottom: 2.25rem; line-height: 1.7; font-weight: 300; }
-        .aig-final__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 2rem; background: #fff; color: var(--accent); font-weight: 700; font-size: 0.9375rem; border-radius: 8px; border: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+        .aig-final__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 2rem; background: #fff; color: var(--accent); font-weight: 700; font-size: 0.9375rem; border-radius: 999px; border: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
         .aig-final__btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
 
         @media (max-width: 640px) {

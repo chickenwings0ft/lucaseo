@@ -19,7 +19,7 @@ export default function SeoVsSemGraphic({ header, ctaMessage = "" }: Props) {
         .svs-card--sem { border-color: var(--card-border); background: #fafbfd; }
         .svs-card__head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
         .svs-card__icon { font-size: 1.375rem; width: 44px; height: 44px; border-radius: 10px; background: #fff; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .svs-card__label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+        .svs-card__label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: 0.25rem; }
         .svs-card--sem .svs-card__label { color: var(--muted); }
         .svs-card__title { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; color: var(--text); letter-spacing: -0.01em; line-height: 1.25; }
         .svs-card__intro { font-size: 0.875rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
@@ -32,7 +32,7 @@ export default function SeoVsSemGraphic({ header, ctaMessage = "" }: Props) {
         .svs-chart__caption { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 0.625rem; }
 
         .svs-cta { margin-top: 2.5rem; text-align: center; }
-        .svs-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 2rem; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9375rem; border-radius: 8px; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+        .svs-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 2rem; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9375rem; border-radius: 999px; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; }
         .svs-cta__btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
         @media (min-width: 700px) { .svs-grid { grid-template-columns: repeat(2, 1fr); } }

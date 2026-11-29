@@ -156,7 +156,7 @@ export default async function SuburbSeoPage({ params }: Props) {
       <ServiceNav locale="en" />
       <style>{`
         .sub-page, .sub-vs-wrap, .sub-ai-wrap {
-          --ink: #04091a;
+          --ink: #071a3d;
           --accent-hover: #0057cc;
           --accent-light: #4d9aff;
           --success: #4dff9a;
@@ -169,8 +169,8 @@ export default async function SuburbSeoPage({ params }: Props) {
         .sub-page { max-width: 900px; margin: 0 auto; padding: 0 1.25rem; }
         .sub-section { padding: 3rem 0; border-bottom: 1px solid var(--hairline); }
         .sub-section:last-child { border-bottom: none; }
-        .sub-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-        .sub-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.375rem, 3.5vw, 1.875rem); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; text-wrap: balance; color: var(--text); }
+        .sub-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: 1rem; }
+        .sub-h2 { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.375rem, 3.5vw, 1.875rem); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; text-wrap: balance; color: var(--text); }
         .sub-p { font-size: 0.9375rem; color: var(--muted); line-height: 1.75; font-weight: 300; max-width: 680px; }
         .sub-p + .sub-p { margin-top: 1rem; }
         .sub-p a, .sub-section a { color: var(--accent); font-weight: 600; text-decoration: none; }
@@ -189,7 +189,7 @@ export default async function SuburbSeoPage({ params }: Props) {
         .sub-map-wrap iframe { display: block; width: 100%; height: 280px; border: 0; }
 
         .sub-proof { background: var(--surface); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem; display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1.5rem; }
-        .sub-proof__stat-n { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--accent); letter-spacing: -0.02em; }
+        .sub-proof__stat-n { font-family: var(--font-display); font-weight: 650; font-size: 1.5rem; color: var(--accent); letter-spacing: -0.02em; }
         .sub-proof__stat-l { font-size: 0.8125rem; color: var(--muted); margin-top: 0.125rem; }
 
         .sub-nearby { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
@@ -198,7 +198,7 @@ export default async function SuburbSeoPage({ params }: Props) {
 
         /* ── "Worth knowing" callout ── */
         .sub-callout { background: linear-gradient(135deg, var(--ink) 0%, #0a1940 100%); border-radius: 14px; padding: 1.75rem 2rem; }
-        .sub-callout__tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--success); margin-bottom: 0.75rem; }
+        .sub-callout__tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--success); margin-bottom: 0.75rem; }
         .sub-callout__text { font-size: 1rem; color: rgba(255,255,255,0.85); line-height: 1.7; font-weight: 300; max-width: 680px; }
 
         /* ── Shared-graphic wrappers (visual parity with /seo) ── */

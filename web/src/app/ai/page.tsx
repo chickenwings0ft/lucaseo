@@ -8,6 +8,7 @@ import BlogArticlesSection from "../components/BlogArticlesSection";
 import ServiceAreaMap from "../components/ServiceAreaMap";
 import FaqSection from "../components/FaqSection";
 import ServiceHero from "../components/ServiceHero";
+import { BeforeAfter, ChipCloud, ProblemBlock } from "../components/kit/Blocks";
 
 export const metadata: Metadata = {
   title: "AI Automation Australia — Lucaseo | Work Less, Close More",
@@ -29,94 +30,65 @@ export default function AiPage() {
     <>
       <ServiceNav locale="en" />
       <ServiceHero
-        eyebrow="AI · Automation"
-        title="Your team shouldn't spend the day doing things"
+        eyebrow="AI & automation"
+        title="Your team shouldn’t spend the day doing things"
         highlight="a machine can do in seconds."
-        lead="Answering the same questions. Copying data. Updating the CRM. Chasing leads. Reminders. Reports. Sorting emails. That doesn't need more hours — it needs a better system."
+        lead="Answering the same questions. Copying data. Updating the CRM. Chasing leads. Reminders. Reports. Sorting emails. That doesn’t need more hours. It needs a better system."
         cta1Text="I want to automate my business"
         cta1Href="/#contact"
+        cta2Text="AI automation on the Gold Coast"
+        cta2Href="/ai-automation-gold-coast"
         withVideo={true}
       />
 
-      <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "5rem 2.5rem" }}>
-        <section style={{ borderBottom: "1px solid rgba(0,74,173,0.1)", paddingBottom: "5rem" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>The idea</div>
-          <h2 style={{ fontFamily: "var(--font-display), system-ui", fontWeight: 700, fontSize: "clamp(1.875rem, 3vw, 2.75rem)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "1.25rem" }}>
-            AI isn't here to take your work away. It's here to take away the work you never wanted to do.
-          </h2>
-          <p style={{ fontSize: "1.0625rem", color: "var(--muted)", maxWidth: "580px", lineHeight: 1.75, fontWeight: 300, marginBottom: "2rem" }}>
-            We combine AI with automation, CRM and the tools you already use to build systems that keep running even when your team is busy. Or on holiday.
-          </p>
-          <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px", marginTop: "2rem" }}>
-            <h3 style={{ fontWeight: 700, fontSize: "1.125rem", marginBottom: "1rem" }}>What we automate</h3>
-            <ul style={{ listStyle: "none", paddingLeft: 0 }}>
-              <li style={{ marginBottom: "0.875rem", fontSize: "0.9375rem", color: "var(--muted)" }}>→ Lead response and automatic qualification</li>
-              <li style={{ marginBottom: "0.875rem", fontSize: "0.9375rem", color: "var(--muted)" }}>→ Sales follow-up and reminders</li>
-              <li style={{ marginBottom: "0.875rem", fontSize: "0.9375rem", color: "var(--muted)" }}>→ Smart chatbots for web and WhatsApp</li>
-              <li style={{ marginBottom: "0.875rem", fontSize: "0.9375rem", color: "var(--muted)" }}>→ Email classification and automatic reporting</li>
-            </ul>
-          </div>
-          <p style={{ fontSize: "0.9375rem", color: "var(--muted)", marginTop: "1.5rem" }}>
-            Based on the Gold Coast? See our full breakdown of{" "}
-            <Link href="/ai-automation-gold-coast" style={{ color: "var(--accent)", fontWeight: 600 }}>AI automation for Gold Coast businesses →</Link>
-          </p>
-        </section>
+      <ProblemBlock
+        label="The idea"
+        title="AI isn’t here to take your work away."
+        muted="It’s here to take away the work you never wanted to do."
+        body="We combine AI with automation, CRM and the tools you already use to build systems that keep running even when your team is busy. Or on holiday."
+        listTitle="What we automate"
+        items={[
+          "Lead response and automatic qualification",
+          "Sales follow-up and reminders",
+          "Smart chatbots for web and WhatsApp",
+          "Email classification and automatic reporting",
+        ]}
+        footnote={
+          <>
+            Based on the Gold Coast? See the full breakdown of <Link href="/ai-automation-gold-coast">AI automation for Gold Coast businesses</Link>.
+          </>
+        }
+      />
 
-        <section style={{ paddingTop: "5rem", borderBottom: "1px solid rgba(0,74,173,0.1)", paddingBottom: "5rem" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>Real case studies</div>
-          <h2 style={{ fontFamily: "var(--font-display), system-ui", fontWeight: 700, fontSize: "clamp(1.875rem, 3vw, 2.75rem)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "1.25rem" }}>
-            How AI frees up time
-          </h2>
+      <BeforeAfter
+        label="Real case studies"
+        title="How AI"
+        muted="frees up time."
+        cases={[
+          { tag: "Clinic", title: "Bookings without the admin", before: "20 minutes of manual work per request", after: "AI collects the details, qualifies, books and sends the confirmation" },
+          { tag: "E-commerce", title: "Cart recovery", before: "Abandoned carts that just disappear", after: "Recovery automation with no manual work" },
+        ]}
+      />
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", marginTop: "2rem" }}>
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent)", background: "rgba(0,74,173,0.08)", padding: "0.375rem 0.75rem", borderRadius: "4px", marginBottom: "1rem", display: "inline-block" }}>Clinic</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>Before vs After</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)", marginBottom: "0.875rem" }}><strong>Before:</strong> 20 minutes of manual work per request</p>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}><strong>After:</strong> AI collects info, qualifies, books and sends confirmation</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent)", background: "rgba(0,74,173,0.08)", padding: "0.375rem 0.75rem", borderRadius: "4px", marginBottom: "1rem", display: "inline-block" }}>E-commerce</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>Cart recovery</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)", marginBottom: "0.875rem" }}><strong>Before:</strong> Abandoned carts that just disappear</p>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}><strong>After:</strong> Recovery automation with no manual work</p>
-            </div>
-          </div>
-        </section>
-
-        <section style={{ paddingTop: "5rem" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>Integration</div>
-          <h2 style={{ fontFamily: "var(--font-display), system-ui", fontWeight: 700, fontSize: "clamp(1.875rem, 3vw, 2.75rem)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "1.25rem" }}>
-            We connect with what you already use
-          </h2>
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginTop: "2rem" }}>
-            {["HubSpot", "Pipedrive", "ActiveCampaign", "WhatsApp Business", "Notion", "Airtable", "Google Sheets", "Slack", "OpenAI", "Zapier", "Make", "n8n"].map(tool => (
-              <div key={tool} style={{ background: "#f5f8ff", padding: "0.75rem 1.5rem", borderRadius: "8px", fontSize: "0.9375rem", fontWeight: 500, color: "var(--accent)" }}>
-                {tool}
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
+      <ChipCloud
+        label="Integration"
+        title="We connect with"
+        muted="what you already use."
+        sub="No need to change your tools. The automation sits on top of them."
+        items={["HubSpot", "Pipedrive", "ActiveCampaign", "WhatsApp Business", "Notion", "Airtable", "Google Sheets", "Slack", "OpenAI", "Zapier", "Make", "n8n"]}
+      />
 
       <FaqSection topic="AI and automation" faqs={aiFaqs} title="Frequently asked questions about AI automation" />
 
-      <ServiceAreaMap
-        eyebrow="Service Area · AI Automation"
-        title={<>Wherever you are on the <em>Gold Coast</em>, we&apos;ve got your automation covered.</>}
-      />
+      <ServiceAreaMap eyebrow="Service area · AI automation" title={<>Wherever you are on the <em>Gold Coast</em>, we&apos;ve got your automation covered.</>} />
 
-      <FreeConsultationCta />
+      <div style={{ paddingTop: "4rem" }}>
+        <FreeConsultationCta />
+      </div>
 
-      <BlogArticlesSection category="ai" title="AI Articles" />
+      <BlogArticlesSection category="ai" title="AI articles" />
 
-      <ServiceCta
-        title="How many hours does your team lose to repetitive tasks?"
-        body="AI can free up those hours. We start with a free analysis."
-        locale="en"
-      />
+      <ServiceCta title="How many hours does your team lose to repetitive tasks?" body="AI can free up those hours. We start with a free analysis." locale="en" />
       <SiteFooter locale="en" />
     </>
   );

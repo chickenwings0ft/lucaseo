@@ -73,16 +73,17 @@ export default function ServiceAreaMap({
   return (
     <section className="sam" id="service-area">
       <style>{`
-        .sam { position: relative; padding: 5.5rem 0; background: var(--text); overflow: hidden; }
+        .sam { position: relative; padding: 5.5rem 0; margin: 0 12px; border-radius: 28px; background: var(--ink); overflow: hidden; isolation: isolate; }
+        @media (max-width: 900px) { .sam { margin: 0 8px; border-radius: 22px; padding: 4rem 0; } }
         .sam-glow { position: absolute; top: -20%; right: -10%; width: 60%; height: 140%; background: radial-gradient(circle, rgba(0,74,173,0.25) 0%, transparent 70%); pointer-events: none; }
-        .sam-head { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto 3rem; padding: 0 2.5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-        .sam-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #4d9aff; margin-bottom: 1.25rem; }
+        .sam-head { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto 3rem; padding: 0 2.5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+        .sam-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; color: #8fb4ff; margin-bottom: 1.25rem; }
         .sam-tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #4d9aff; box-shadow: 0 0 0 0 rgba(77,154,255,0.6); animation: sam-pulse 2s infinite; }
         @keyframes sam-pulse { 0% { box-shadow: 0 0 0 0 rgba(77,154,255,0.5); } 70% { box-shadow: 0 0 0 10px rgba(77,154,255,0); } 100% { box-shadow: 0 0 0 0 rgba(77,154,255,0); } }
-        .sam-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.1; color: #fff; text-wrap: balance; max-width: 560px; }
-        .sam-title em { font-style: normal; color: #4d9aff; }
+        .sam-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -0.045em; line-height: 1.02; color: #fff; text-wrap: balance; max-width: 560px; }
+        .sam-title em { font-style: normal; color: rgba(255,255,255,0.45); }
         .sam-stat { text-align: right; flex-shrink: 0; }
-        .sam-stat-n { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.5rem); color: #4d9aff; letter-spacing: -0.03em; line-height: 1; }
+        .sam-stat-n { font-family: var(--font-display); font-weight: 700; font-variation-settings: "wdth" 112; font-size: clamp(3rem, 6vw, 5rem); color: #fff; letter-spacing: -0.06em; line-height: 0.9; }
         .sam-stat-l { font-size: 0.8125rem; color: rgba(255,255,255,0.5); margin-top: 0.25rem; }
 
         .sam-tracks { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.75rem; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }

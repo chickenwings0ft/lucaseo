@@ -7,6 +7,7 @@ import BlogArticlesSection from "../components/BlogArticlesSection";
 import ServiceAreaMap from "../components/ServiceAreaMap";
 import FaqSection from "../components/FaqSection";
 import ServiceHero from "../components/ServiceHero";
+import { BeforeAfter, PricingTiers, ProblemBlock } from "../components/kit/Blocks";
 
 export const metadata: Metadata = {
   title: "Google Ads & SEM Australia — Lucaseo | Fast Results",
@@ -28,98 +29,67 @@ export default function SemPage() {
     <>
       <ServiceNav locale="en" />
       <ServiceHero
-        eyebrow="SEM · Paid Ads"
-        title="You're spending money on Ads."
+        eyebrow="Paid ads · Google, Meta, TikTok"
+        title="You’re spending money on ads."
         highlight="But is it actually working?"
-        lead="While you read this, your ad budget is burning on Google Ads. Do you know exactly how much each customer costs you? Do you know your real ROI? At Lucaseo we do the opposite: we cut what doesn't work and scale what does."
-        cta1Text="Audit your ad budget"
+        lead="While you read this, your ad budget is burning on Google Ads. Do you know exactly how much each customer costs you? Do you know your real ROI? At Lucaseo we do the opposite: we cut what doesn’t work and scale what does."
+        cta1Text="Audit my ad budget"
         cta1Href="/#contact"
+        cta2Text="See pricing"
+        cta2Href="#pricing"
         withVideo={true}
       />
 
-      <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "5rem 2.5rem" }}>
-        <section style={{ borderBottom: "1px solid rgba(0,74,173,0.1)", paddingBottom: "5rem" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>The problem</div>
-          <h2 style={{ fontFamily: "var(--font-display), system-ui", fontWeight: 700, fontSize: "clamp(1.875rem, 3vw, 2.75rem)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "1.25rem" }}>
-            It's not Google Ads. It's how it's being used.
-          </h2>
-          <p style={{ fontSize: "1.0625rem", color: "var(--muted)", maxWidth: "580px", lineHeight: 1.75, fontWeight: 300, marginBottom: "2rem" }}>
-            Google Ads works. 90% of businesses that use it properly generate positive ROI. The problem: most don't use it properly.
-          </p>
-          <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px", marginTop: "2rem" }}>
-            <h3 style={{ fontWeight: 700, fontSize: "1.125rem", marginBottom: "1rem" }}>Why does most campaigns fail?</h3>
-            <ul style={{ listStyle: "none", paddingLeft: 0 }}>
-              <li style={{ marginBottom: "0.875rem", fontSize: "0.9375rem", color: "var(--muted)" }}>→ Generic keywords (spending on clicks that don't convert)</li>
-              <li style={{ marginBottom: "0.875rem", fontSize: "0.9375rem", color: "var(--muted)" }}>→ No conversion tracking (they don't know what's working)</li>
-              <li style={{ marginBottom: "0.875rem", fontSize: "0.9375rem", color: "var(--muted)" }}>→ Weak ads (no clear offer)</li>
-              <li style={{ marginBottom: "0.875rem", fontSize: "0.9375rem", color: "var(--muted)" }}>→ No targeting (reaching people who aren't customers)</li>
-            </ul>
-          </div>
-        </section>
-
-        <section style={{ paddingTop: "5rem", borderBottom: "1px solid rgba(0,74,173,0.1)", paddingBottom: "5rem" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>Case studies</div>
-          <h2 style={{ fontFamily: "var(--font-display), system-ui", fontWeight: 700, fontSize: "clamp(1.875rem, 3vw, 2.75rem)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "1.25rem" }}>
-            Same budget, 3x the results
-          </h2>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", marginTop: "2rem" }}>
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent)", background: "rgba(0,74,173,0.08)", padding: "0.375rem 0.75rem", borderRadius: "4px", marginBottom: "1rem", display: "inline-block" }}>Restaurant</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>Before vs After</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)", marginBottom: "0.875rem" }}><strong>Before:</strong> $2000/month → 15 leads/month ($133 per lead)</p>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}><strong>After:</strong> $2000/month → 45 leads/month ($44 per lead)</p>
-            </div>
-
-            <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px" }}>
-              <div style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent)", background: "rgba(0,74,173,0.08)", padding: "0.375rem 0.75rem", borderRadius: "4px", marginBottom: "1rem", display: "inline-block" }}>Local Service</div>
-              <h3 style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "1rem", color: "var(--accent)" }}>ROI transformed</h3>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)", marginBottom: "0.875rem" }}><strong>Before:</strong> $1500/month → 1.2x ROI</p>
-              <p style={{ fontSize: "0.9375rem", color: "var(--muted)" }}><strong>After:</strong> $1500/month → 4.5x ROI</p>
-            </div>
-          </div>
-        </section>
-
-        <section style={{ paddingTop: "5rem" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "1rem" }}>Investment</div>
-          <h2 style={{ fontFamily: "var(--font-display), system-ui", fontWeight: 700, fontSize: "clamp(1.875rem, 3vw, 2.75rem)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "1.25rem" }}>
-            How much does it cost?
-          </h2>
-
-          <div style={{ background: "#f5f8ff", padding: "2rem", borderRadius: "8px", marginTop: "2rem" }}>
-            <h3 style={{ fontWeight: 700, fontSize: "1.125rem", marginBottom: "1rem" }}>Options</h3>
-            <ul style={{ listStyle: "none", paddingLeft: 0 }}>
-              <li style={{ marginBottom: "1rem", fontSize: "0.9375rem", color: "var(--muted)" }}>
-                <strong>Standard Google Ads: $500 AUD/month</strong> + your ad budget<br />
-                For small businesses, budgets $500-2000 AUD/month
-              </li>
-              <li style={{ marginBottom: "1rem", fontSize: "0.9375rem", color: "var(--muted)" }}>
-                <strong>Advanced Google Ads: $1000 AUD/month</strong> + your ad budget<br />
-                For mid-size businesses, e-commerce, multiple campaigns
-              </li>
-              <li style={{ fontSize: "0.9375rem", color: "var(--muted)" }}>
-                <strong>Multi-platform: $1500 AUD/month</strong> + ad budget<br />
-                Google + Meta + TikTok Ads
-              </li>
-            </ul>
-          </div>
-        </section>
-      </div>
-
-      <FaqSection topic="SEM and Google Ads" faqs={semFaqs} title="Frequently asked questions about SEM &amp; Google Ads" />
-
-      <ServiceAreaMap
-        eyebrow="Service Area · SEM & Ads"
-        title={<>Wherever you are on the <em>Gold Coast</em>, we&apos;ve got your ad spend covered.</>}
+      <ProblemBlock
+        title="It’s not Google Ads."
+        muted="It’s how it’s being used."
+        body="Google Ads works. 90% of businesses that use it properly generate positive ROI. The problem: most don’t use it properly."
+        listTitle="Why most campaigns fail"
+        items={[
+          "Generic keywords, spending on clicks that don’t convert",
+          "No conversion tracking, so nobody knows what’s working",
+          "Weak ads with no clear offer",
+          "No targeting, reaching people who aren’t customers",
+        ]}
       />
 
-      <FreeConsultationCta />
+      <BeforeAfter
+        label="Case studies"
+        title="Same budget,"
+        muted="three times the results."
+        sub="Two examples of what changes when the account is rebuilt around tracking and intent."
+        cases={[
+          { tag: "Restaurant", title: "Cost per lead cut by two thirds", before: "$2,000/month → 15 leads/month ($133 per lead)", after: "$2,000/month → 45 leads/month ($44 per lead)" },
+          { tag: "Local service", title: "ROI transformed", before: "$1,500/month → 1.2x ROI", after: "$1,500/month → 4.5x ROI" },
+        ]}
+      />
 
-      <BlogArticlesSection category="sem" title="SEM & Ads Articles" />
+      <div id="pricing">
+        <PricingTiers
+          title="How much"
+          muted="does it cost?"
+          sub="Management fee per month. Your ad budget is paid directly to the platform and isn’t included."
+          tiers={[
+            { name: "Standard Google Ads", price: "$500", unit: "AUD / month", extra: "+ your ad budget", note: "For small businesses with ad budgets of $500–2,000 AUD a month." },
+            { name: "Advanced Google Ads", price: "$1,000", unit: "AUD / month", extra: "+ your ad budget", note: "For mid-size businesses, e-commerce and multiple campaigns." },
+            { name: "Multi-platform", price: "$1,500", unit: "AUD / month", extra: "+ your ad budget", note: "Google, Meta and TikTok ads, managed together." },
+          ]}
+        />
+      </div>
+
+      <FaqSection topic="SEM and Google Ads" faqs={semFaqs} title="Frequently asked questions about SEM & Google Ads" />
+
+      <ServiceAreaMap eyebrow="Service area · SEM & ads" title={<>Wherever you are on the <em>Gold Coast</em>, we&apos;ve got your ad spend covered.</>} />
+
+      <div style={{ paddingTop: "4rem" }}>
+        <FreeConsultationCta />
+      </div>
+
+      <BlogArticlesSection category="sem" title="SEM & ads articles" />
 
       <ServiceCta
         title="What if my budget is small?"
-        body="Even better. Small budgets require PERFECT optimisation. That's what we do: squeeze every dollar to bring the maximum return."
+        body="Even better. Small budgets need perfect optimisation. That’s what we do: squeeze every dollar to bring the maximum return."
         locale="en"
       />
       <SiteFooter locale="en" />

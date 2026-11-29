@@ -16,6 +16,14 @@ export default function QuotePopup() {
   const [showForm, setShowForm] = useState(false);
   const [formState, setFormState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [prefillMessage, setPrefillMessage] = useState("");
+  // The floating button only appears once the visitor has scrolled past the first screen.
+  const [fabVisible, setFabVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setFabVisible(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Drives the mount/enter/exit sequence so closing gets a real transition
   // instead of the modal vanishing instantly.
@@ -123,16 +131,19 @@ export default function QuotePopup() {
     <>
       <style>{`
         .qp-btn {
-          position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
-          background: var(--accent); color: #fff; border: none; border-radius: 50px;
-          padding: 0.8rem 1.375rem; font-size: 0.9rem; font-weight: 600;
+          position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 900;
+          background: rgba(7,26,61,0.92); color: #fff; border: none; border-radius: 999px;
+          height: 48px; padding: 0 1.25rem; font-size: 0.875rem; font-weight: 600;
           font-family: var(--font-body); cursor: pointer;
-          box-shadow: 0 4px 20px rgba(0,74,173,0.4);
-          display: flex; align-items: center; gap: 0.5rem;
-          transition: transform 0.2s, box-shadow 0.2s;
+          -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+          box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 12px 30px rgba(7,26,61,0.3);
+          display: flex; align-items: center; gap: 0.625rem;
+          opacity: 0; transform: translateY(16px) scale(0.96); pointer-events: none;
+          transition: opacity 300ms var(--ease-out), transform 400ms var(--ease-out), box-shadow 0.2s;
         }
+        .qp-btn--visible { opacity: 1; transform: none; pointer-events: auto; }
         @media (hover: hover) and (pointer: fine) {
-          .qp-btn:hover { transform: translateY(-2px); }
+          .qp-btn--visible:hover { transform: translateY(-2px); }
         }
         .qp-btn:active { transform: scale(0.96); }
         .qp-dot { width: 7px; height: 7px; background: #4dffb0; border-radius: 50%; animation: qp-pulse 2s ease-in-out infinite; }
@@ -148,7 +159,7 @@ export default function QuotePopup() {
         .qp-overlay--visible { opacity: 1; }
 
         .qp-modal {
-          background: #fff; border-radius: 14px; width: 100%; max-width: 480px;
+          background: #fff; border-radius: 24px; width: 100%; max-width: 480px;
           overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,0.25);
           opacity: 0; transform: scale(0.95) translateY(16px);
           transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
@@ -157,7 +168,7 @@ export default function QuotePopup() {
 
         /* — Hook screen — */
         .qp-hook {
-          background: linear-gradient(135deg, #002e6d 0%, var(--accent) 100%);
+          background: radial-gradient(80% 90% at 100% 0%, rgba(61,123,255,0.45), transparent 70%), var(--ink);
           padding: 2.5rem 2rem 2rem; position: relative; text-align: center;
         }
         .qp-hook-close {
@@ -172,21 +183,21 @@ export default function QuotePopup() {
           display: inline-flex; align-items: center; gap: 0.375rem;
           background: rgba(77,255,176,0.15); border: 1px solid rgba(77,255,176,0.3);
           border-radius: 50px; padding: 0.3rem 0.75rem;
-          font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
-          text-transform: uppercase; color: #4dffb0; margin-bottom: 1.25rem;
+          font-size: 0.75rem; font-weight: 600;
+          color: #4dffb0; margin-bottom: 1.25rem;
         }
         .qp-hook h2 {
-          font-family: var(--font-display), system-ui; font-weight: 800;
-          font-size: clamp(1.375rem, 3vw, 1.75rem); letter-spacing: -0.03em;
-          line-height: 1.15; color: #fff; margin: 0 0 0.875rem;
+          font-family: var(--font-display), system-ui; font-weight: 600;
+          font-size: clamp(1.625rem, 3.4vw, 2.125rem); letter-spacing: -0.045em;
+          line-height: 1.04; color: #fff; margin: 0 0 0.875rem; text-wrap: balance;
         }
         .qp-hook p {
           font-size: 0.9375rem; color: rgba(255,255,255,0.72);
           line-height: 1.6; margin: 0 0 1.5rem;
         }
         .qp-hook-cta {
-          background: #fff; color: var(--accent); border: none; border-radius: 8px;
-          padding: 0.875rem 2rem; font-size: 1rem; font-weight: 700;
+          background: #fff; color: var(--ink); border: none; border-radius: 999px;
+          height: 54px; padding: 0 2rem; font-size: 1rem; font-weight: 600;
           font-family: var(--font-body); cursor: pointer; width: 100%;
           transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
           box-shadow: 0 4px 16px rgba(0,0,0,0.15);
@@ -223,8 +234,8 @@ export default function QuotePopup() {
         .qp-field { display: flex; flex-direction: column; gap: 0.25rem; }
         .qp-field label { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
         .qp-field input, .qp-field textarea, .qp-field select {
-          background: #f5f8ff; border: 1px solid rgba(0,74,173,0.15); border-radius: 6px;
-          padding: 0.65rem 0.875rem; color: var(--text); font-family: var(--font-body);
+          background: var(--mist); border: 1px solid transparent; border-radius: 12px;
+          padding: 0.75rem 0.9375rem; color: var(--text); font-family: var(--font-body);
           font-size: 0.9375rem; width: 100%; outline: none; appearance: none;
           transition: border-color 0.15s;
         }
@@ -233,8 +244,8 @@ export default function QuotePopup() {
         }
         .qp-field textarea { resize: vertical; min-height: 80px; }
         .qp-submit {
-          width: 100%; padding: 0.875rem; background: var(--accent); color: #fff;
-          border: none; border-radius: 8px; font-size: 0.9375rem; font-weight: 600;
+          width: 100%; height: 52px; background: var(--brand); color: #fff;
+          border: none; border-radius: 999px; font-size: 0.9375rem; font-weight: 600;
           font-family: var(--font-body); cursor: pointer; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
         }
         @media (hover: hover) and (pointer: fine) {
@@ -247,11 +258,11 @@ export default function QuotePopup() {
         .qp-success { padding: 2.5rem 2rem; text-align: center; }
         .qp-success h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--accent); margin-bottom: 0.5rem; }
         .qp-success p { color: var(--muted); font-size: 0.9375rem; }
-        @media (max-width: 480px) { .qp-btn { bottom: 1rem; right: 1rem; } }
+        @media (max-width: 480px) { .qp-btn { bottom: 0.875rem; right: 0.875rem; } }
       `}</style>
 
       {/* Sticky manual trigger */}
-      <button className="qp-btn" onClick={() => { setShowForm(true); setOpen(true); }}>
+      <button className={`qp-btn${fabVisible ? " qp-btn--visible" : ""}`} tabIndex={fabVisible ? 0 : -1} onClick={() => { setShowForm(true); setOpen(true); }}>
         <span className="qp-dot" aria-hidden="true" />
         Free quote
       </button>
@@ -266,7 +277,7 @@ export default function QuotePopup() {
                 <button className="qp-hook-close" onClick={close} aria-label="Close">
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 1L11 11M11 1L1 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
                 </button>
-                <div className="qp-hook-badge">⚡ Free analysis</div>
+                <div className="qp-hook-badge">Free analysis</div>
                 <h2>Find out how many customers you&apos;re losing online — right now.</h2>
                 <p>
                   Most businesses don&apos;t know where they&apos;re leaking customers. We&apos;ll show you exactly where — and what to do about it.

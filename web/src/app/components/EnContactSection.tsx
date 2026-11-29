@@ -35,122 +35,145 @@ export default function EnContactSection() {
     }
   }
 
+  const goals = ["Rank higher on Google", "Get customers with Ads", "Improve my social media", "Build a new website", "Automate processes with AI", "Not sure yet. Need guidance"];
+
   return (
-    <section id="contact" className="ec">
+    <section id="contact" className="ecx">
       <style>{`
-        .ec { padding: 6rem 2.5rem; max-width: 1200px; margin: 0 auto; }
-        .ec-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-        .ec-tag { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-        .ec-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 3.5vw, 3rem); letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; margin-bottom: 1.25rem; }
-        .ec-body { font-size: 1.0625rem; color: var(--muted); max-width: 480px; line-height: 1.7; font-weight: 300; margin-bottom: 2rem; }
-        .ec-check-item { display: flex; gap: 0.875rem; align-items: center; font-size: 0.9375rem; color: var(--muted); margin-bottom: 0.875rem; }
-        .ec-check-icon { color: #16a06a; font-size: 1rem; }
-        .ec-form { display: flex; flex-direction: column; gap: 1rem; }
-        .ec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .ec-field { display: flex; flex-direction: column; gap: 0.375rem; }
-        .ec-field label { font-size: 0.8125rem; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; }
-        .ec-field input, .ec-field textarea, .ec-field select {
-          background: #f5f8ff; border: 1px solid rgba(0,74,173,0.15); border-radius: 6px;
-          padding: 0.75rem 1rem; color: var(--text); font-family: var(--font-body); font-size: 0.9375rem;
-          font-weight: 400; width: 100%; transition: border-color 0.2s; outline: none; appearance: none;
-        }
-        .ec-field input:focus, .ec-field textarea:focus, .ec-field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,74,173,0.12); }
-        .ec-pref-group { display: flex; gap: 0.625rem; }
-        .ec-pref { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: #f5f8ff; border: 1px solid rgba(0,74,173,0.15); border-radius: 6px; padding: 0.75rem 1rem; cursor: pointer; font-size: 0.9375rem; color: var(--text); font-weight: 400; transition: border-color 0.2s, background 0.2s; }
-        .ec-pref input { position: absolute; opacity: 0; width: 0; height: 0; }
-        .ec-pref:hover { border-color: var(--accent); }
-        .ec-pref:has(input:checked) { border-color: var(--accent); background: rgba(0,74,173,0.08); color: var(--accent); font-weight: 500; }
-        .ec-field textarea { resize: vertical; min-height: 120px; }
-        .ec-note { font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
-        .ec-err { font-size: 0.8125rem; color: #c0392b; }
-        .ec-btn { width: 100%; justify-content: center; display: flex; padding: 0.875rem; font-size: 1rem; background: var(--accent); color: #fff; font-family: var(--font-body); font-weight: 500; text-decoration: none; border-radius: 6px; border: none; cursor: pointer; transition: opacity 0.2s, transform 0.15s; letter-spacing: 0.01em; }
-        .ec-btn:hover { opacity: 0.88; transform: translateY(-1px); }
-        .ec-btn:disabled { opacity: 0.6; cursor: default; }
-        .ec-success { padding: 2rem; border: 1px solid #16a06a; border-radius: 8px; background: rgba(22,160,106,0.08); text-align: center; }
-        .ec-success h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--accent); }
-        .ec-success p { color: var(--muted); font-size: 0.9375rem; }
+        .ecx { padding: 6rem 12px; }
+        .ecx__panel { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 3rem 4rem; align-items: start; padding: 0 2rem; }
+        .ecx__side { position: sticky; top: 96px; }
+        .ecx__side .k-h2 { margin-bottom: 1.25rem; }
+        .ecx__side .k-checks { margin: 2rem 0; }
+        .ecx__direct { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem 1rem 1rem; border-radius: 20px; background: var(--mist); text-decoration: none; color: var(--text); max-width: 360px; transition: background-color 200ms; }
+        .ecx__direct-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fff; color: var(--brand); flex-shrink: 0; }
+        .ecx__direct small { display: block; font-size: 0.75rem; color: var(--muted); }
+        .ecx__direct strong { font-weight: 600; font-size: 0.9375rem; }
+        @media (hover: hover) and (pointer: fine) { .ecx__direct:hover { background: var(--mist-deep); } }
+        .ecx__form { position: relative; display: flex; flex-direction: column; gap: 1.125rem; padding: 2.25rem; border-radius: var(--radius-2xl); background: #fff; box-shadow: inset 0 0 0 1px var(--border), 0 40px 80px rgba(7,26,61,0.08); }
+        .ecx__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .ecx__f { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; border: 0; padding: 0; margin: 0; }
+        .ecx__f > label, .ecx__f > legend { font-size: 0.8125rem; font-weight: 600; color: var(--text); padding: 0; }
+        .ecx__f input, .ecx__f textarea { width: 100%; height: 52px; padding: 0 1rem; border-radius: 14px; border: 0; background: var(--mist); box-shadow: inset 0 0 0 1px transparent; font-family: var(--font-body); font-size: 0.9375rem; color: var(--text); outline: none; transition: box-shadow 200ms, background-color 200ms; appearance: none; }
+        .ecx__f textarea { height: 120px; padding: 0.875rem 1rem; resize: vertical; line-height: 1.55; }
+        .ecx__f input::placeholder, .ecx__f textarea::placeholder { color: #8a93a8; }
+        .ecx__f input:hover, .ecx__f textarea:hover { background: var(--mist-deep); }
+        .ecx__f input:focus, .ecx__f textarea:focus { background: #fff; box-shadow: inset 0 0 0 1.5px var(--brand), 0 0 0 4px rgba(0,74,173,0.12); }
+        .ecx__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .ecx__chip { position: relative; }
+        .ecx__chip input { position: absolute; opacity: 0; pointer-events: none; }
+        .ecx__chip span { display: inline-flex; align-items: center; height: 38px; padding: 0 0.875rem; border-radius: 999px; background: var(--mist); font-size: 0.8125rem; font-weight: 500; color: var(--text); cursor: pointer; transition: background-color 200ms, color 200ms, transform 160ms var(--ease-out); user-select: none; }
+        .ecx__chip span:active { transform: scale(0.96); }
+        .ecx__chip input:checked + span { background: var(--ink); color: #fff; }
+        .ecx__chip input:focus-visible + span { outline: 2px solid var(--signal); outline-offset: 2px; }
+        @media (hover: hover) and (pointer: fine) { .ecx__chip input:not(:checked) + span:hover { background: var(--mist-deep); } }
+        .ecx__note { font-size: 0.8125rem; color: var(--muted); line-height: 1.55; }
+        .ecx__err { font-size: 0.875rem; color: var(--error); }
+        .ecx__submit { width: 100%; height: 58px; justify-content: space-between; font-size: 1rem; }
+        .ecx__submit[disabled] { opacity: 0.7; cursor: progress; }
+        .ecx__done { padding: 3rem 2.25rem; border-radius: var(--radius-2xl); background: var(--ink); color: #fff; text-align: left; }
+        .ecx__done-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #4dff9a; color: var(--ink); margin-bottom: 1.5rem; animation: k-rise 600ms var(--ease-out) both; }
+        .ecx__done h3 { font-family: var(--font-display); font-weight: 600; font-size: 2rem; letter-spacing: -0.04em; margin-bottom: 0.5rem; }
+        .ecx__done p { color: rgba(255,255,255,0.75); line-height: 1.6; }
         @media (max-width: 900px) {
-          .ec-wrap { grid-template-columns: 1fr; gap: 3rem; }
-          .ec-row { grid-template-columns: 1fr; }
+          .ecx { padding: 4rem 8px; }
+          .ecx__panel { grid-template-columns: minmax(0, 1fr); padding: 0 1.25rem; gap: 2rem; }
+          .ecx__side { position: static; }
+          .ecx__form { padding: 1.5rem 1.25rem; border-radius: 24px; }
         }
-        @media (max-width: 600px) {
-          .ec { padding: 4rem 1.25rem; }
-        }
+        @media (max-width: 560px) { .ecx__row { grid-template-columns: minmax(0, 1fr); } }
       `}</style>
 
-      <div className="ec-wrap">
-        <div>
-          <div className="ec-tag">Contact</div>
-          <h2 className="ec-title">Ready to get more customers?</h2>
-          <p className="ec-body">Tell us your situation, where you are and what you want to achieve. We&apos;ll tell you what we see and where we&apos;d start.</p>
-          <div>
-            <div className="ec-check-item"><span className="ec-check-icon">✓</span> Response in less than 24h</div>
-            <div className="ec-check-item"><span className="ec-check-icon">✓</span> Free first consultation</div>
-            <div className="ec-check-item"><span className="ec-check-icon">✓</span> No long contracts</div>
-          </div>
+      <div className="ecx__panel">
+        <div className="ecx__side">
+          <span className="k-label">Contact</span>
+          <h2 className="k-h2">
+            Ready to get
+            <span>more customers?</span>
+          </h2>
+          <p className="k-lead">Tell me your situation, where you are and what you want to achieve. I’ll tell you what I see and where I’d start.</p>
+          <ul className="k-checks">
+            <li>Response in less than 24h</li>
+            <li>Free first consultation</li>
+            <li>No long contracts</li>
+          </ul>
+          <a className="ecx__direct" href="mailto:hola@lucaseo.com">
+            <span className="ecx__direct-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3.5 6h17v12h-17V6ZM4 6.5l8 6.5 8-6.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </span>
+            <span>
+              <small>Prefer email?</small>
+              <strong>hola@lucaseo.com</strong>
+            </span>
+          </a>
         </div>
 
-        <div>
+        <div aria-live="polite">
           {formState === "done" ? (
-            <div className="ec-success">
-              <h3>Message received!</h3>
-              <p>We&apos;ll get back to you within 24h with an initial diagnosis of your situation.</p>
+            <div className="ecx__done">
+              <span className="ecx__done-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>
+              <h3>Message received.</h3>
+              <p>I’ll get back to you within 24h with an initial diagnosis of your situation.</p>
             </div>
           ) : (
-            <form className="ec-form" onSubmit={handleSubmit}>
-              <div className="ec-row">
-                <div className="ec-field">
+            <form className="ecx__form" onSubmit={handleSubmit}>
+              <div className="ecx__row">
+                <div className="ecx__f">
                   <label htmlFor="name">Name</label>
-                  <input type="text" id="name" name="name" placeholder="Your name" required />
+                  <input type="text" id="name" name="name" placeholder="Your name" autoComplete="name" required />
                 </div>
-                <div className="ec-field">
+                <div className="ecx__f">
                   <label htmlFor="company">Business</label>
-                  <input type="text" id="company" name="company" placeholder="Business name" />
+                  <input type="text" id="company" name="company" placeholder="Business name" autoComplete="organization" />
                 </div>
               </div>
-              <div className="ec-field">
-                <label htmlFor="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="you@email.com" required />
+              <div className="ecx__row">
+                <div className="ecx__f">
+                  <label htmlFor="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="you@email.com" autoComplete="email" required />
+                </div>
+                <div className="ecx__f">
+                  <label htmlFor="phone">Phone</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+61 400 000 000" autoComplete="tel" />
+                </div>
               </div>
-              <div className="ec-field">
-                <label htmlFor="phone">Phone</label>
-                <input type="tel" id="phone" name="phone" placeholder="+61 400 000 000" />
-              </div>
-              <div className="ec-field">
-                <label>How would you prefer we contact you?</label>
-                <div className="ec-pref-group">
-                  <label className="ec-pref">
+              <fieldset className="ecx__f">
+                <legend>How would you prefer I contact you?</legend>
+                <div className="ecx__chips">
+                  <label className="ecx__chip">
                     <input type="radio" name="preference" value="Email" defaultChecked />
                     <span>By email</span>
                   </label>
-                  <label className="ec-pref">
+                  <label className="ecx__chip">
                     <input type="radio" name="preference" value="Phone" />
                     <span>By phone</span>
                   </label>
                 </div>
+              </fieldset>
+              <fieldset className="ecx__f">
+                <legend>What do you want to achieve?</legend>
+                <div className="ecx__chips">
+                  {goals.map((g) => (
+                    <label key={g} className="ecx__chip">
+                      <input type="radio" name="goal" value={g} />
+                      <span>{g}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="ecx__f">
+                <label htmlFor="message">Tell me a bit about your business</label>
+                <textarea id="message" name="message" placeholder="What do you do? What’s your biggest challenge? What would you like to achieve?" />
               </div>
-              <div className="ec-field">
-                <label htmlFor="goal">What do you want to achieve?</label>
-                <select id="goal" name="goal" defaultValue="">
-                  <option value="">Select an option</option>
-                  <option>Rank higher on Google</option>
-                  <option>Get customers with Ads</option>
-                  <option>Improve my social media</option>
-                  <option>Build a new website</option>
-                  <option>Automate processes with AI</option>
-                  <option>Not sure yet. Need guidance</option>
-                </select>
-              </div>
-              <div className="ec-field">
-                <label htmlFor="message">Tell us a bit about your business</label>
-                <textarea id="message" name="message" placeholder="What do you do? What's your biggest challenge? What would you like to achieve?" />
-              </div>
-              {formState === "error" && (
-                <p className="ec-err">Something went wrong. Please try again or email us directly.</p>
-              )}
-              <p className="ec-note">Your details are yours. We don&apos;t sell them, we don&apos;t rent them, and we won&apos;t spam your inbox.</p>
-              <button type="submit" className="ec-btn" disabled={formState === "sending"}>
-                {formState === "sending" ? "Sending…" : "Talk to Lucaseo →"}
+              {formState === "error" && <p className="ecx__err">Something went wrong. Please try again or email hola@lucaseo.com directly.</p>}
+              <p className="ecx__note">Your details are yours. I don’t sell them, I don’t rent them, and I won’t spam your inbox.</p>
+              <button type="submit" className="k-btn k-btn--brand ecx__submit" disabled={formState === "sending"}>
+                {formState === "sending" ? "Sending…" : "Talk to Lucaseo"}
+                <span className="k-btn__dot" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </span>
               </button>
             </form>
           )}

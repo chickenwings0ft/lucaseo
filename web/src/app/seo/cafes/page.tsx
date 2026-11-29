@@ -56,7 +56,7 @@ export default function CafeSeoPage() {
       <ServiceNav locale="en" />
       <style>{`
         .sub-page, .sub-vs-wrap, .sub-ai-wrap {
-          --ink: #04091a;
+          --ink: #071a3d;
           --accent-hover: #0057cc;
           --accent-light: #4d9aff;
           --success: #4dff9a;
@@ -67,8 +67,8 @@ export default function CafeSeoPage() {
         .sub-page { max-width: 900px; margin: 0 auto; padding: 0 1.25rem; }
         .sub-section { padding: 3rem 0; border-bottom: 1px solid var(--hairline); }
         .sub-section:last-child { border-bottom: none; }
-        .sub-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-        .sub-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.375rem, 3.5vw, 1.875rem); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; text-wrap: balance; color: var(--text); }
+        .sub-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: 1rem; }
+        .sub-h2 { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.375rem, 3.5vw, 1.875rem); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; text-wrap: balance; color: var(--text); }
         .sub-p { font-size: 0.9375rem; color: var(--muted); line-height: 1.75; font-weight: 300; max-width: 680px; }
         .sub-p + .sub-p { margin-top: 1rem; }
         .sub-p a, .sub-section a { color: var(--accent); font-weight: 600; text-decoration: none; }

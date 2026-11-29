@@ -37,7 +37,7 @@ export default function SeoPage() {
            Design tokens — shared across every section
            ══════════════════════════════════════════════ */
         .sai-wrap, .seo-page, .seo-ai-ticker, .seo-vs-wrap {
-          --ink: #04091a;
+          --ink: #071a3d;
           --accent-hover: #0057cc;
           --accent-light: #4d9aff;
           --success: #4dff9a;
@@ -49,13 +49,12 @@ export default function SeoPage() {
 
         /* ── Shared type scale & primitives ── */
         .seo-tag {
-          font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
-          text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+          font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: 1rem;
         }
         .seo-h2 {
-          font-family: var(--font-display); font-weight: 800;
-          font-size: clamp(1.625rem, 5vw, 2.75rem); letter-spacing: -0.03em;
-          line-height: 1.14; margin-bottom: 1.125rem; text-wrap: balance;
+          font-family: var(--font-display); font-weight: 650;
+          font-size: clamp(1.625rem, 5vw, 2.75rem); letter-spacing: -0.045em;
+          line-height: 1.04; margin-bottom: 1.125rem; text-wrap: balance;
           color: var(--text);
         }
         .seo-lead {
@@ -65,8 +64,8 @@ export default function SeoPage() {
 
         /* ── Tile — one card style reused by every grid on this page ── */
         .seo-tile {
-          background: var(--surface); border: 1px solid var(--card-border);
-          border-radius: 12px; transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+          background: var(--mist); border: 1px solid transparent;
+          border-radius: var(--radius-xl); transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         }
         .seo-tile:hover {
           transform: translateY(-3px); border-color: var(--card-border-hover);
@@ -74,11 +73,11 @@ export default function SeoPage() {
         }
 
         /* ── Intro: SEO & getting more customers ── */
-        .seo-contact-cta { margin-top: 2.5rem; border-radius: 16px; background: linear-gradient(135deg, var(--ink) 0%, #0a1940 100%); padding: 2rem 1.5rem; text-align: center; }
-        .seo-contact-cta__tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--success); margin-bottom: 0.875rem; }
-        .seo-contact-cta__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 3.5vw, 1.75rem); color: #fff; letter-spacing: -0.02em; line-height: 1.3; margin: 0 auto 1rem; text-wrap: balance; max-width: 640px; }
+        .seo-contact-cta { margin-top: 2.5rem; border-radius: var(--radius-2xl); background: linear-gradient(135deg, var(--ink) 0%, #0a1940 100%); padding: 2rem 1.5rem; text-align: center; }
+        .seo-contact-cta__tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--success); margin-bottom: 0.875rem; }
+        .seo-contact-cta__title { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.25rem, 3.5vw, 1.75rem); color: #fff; letter-spacing: -0.02em; line-height: 1.3; margin: 0 auto 1rem; text-wrap: balance; max-width: 640px; }
         .seo-contact-cta__body { font-size: 0.9375rem; color: rgba(255,255,255,0.65); line-height: 1.75; font-weight: 300; max-width: 560px; margin: 0 auto 1.75rem; }
-        .seo-contact-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 2rem; background: #fff; color: var(--ink); font-weight: 700; font-size: 0.9375rem; border-radius: 8px; border: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+        .seo-contact-cta__btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9375rem 2rem; background: #fff; color: var(--ink); font-weight: 700; font-size: 0.9375rem; border-radius: 999px; border: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
         .seo-contact-cta__btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.3); }
         @media (min-width: 900px) { .seo-contact-cta { padding: 3rem; } }
 
@@ -105,7 +104,7 @@ export default function SeoPage() {
         /* ── Case studies ── */
         .seo-cases { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 2rem; }
         .seo-case { padding: 1.625rem; border-top: 3px solid var(--accent); }
-        .seo-case__tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: rgba(0,74,173,0.1); padding: 0.25rem 0.625rem; border-radius: 4px; margin-bottom: 1rem; }
+        .seo-case__tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0; color: var(--accent); background: rgba(0,74,173,0.1); padding: 0.25rem 0.625rem; border-radius: 4px; margin-bottom: 1rem; }
         .seo-case__title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: 1rem; color: var(--text); line-height: 1.3; }
         .seo-case__row { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--muted); }
         .seo-case__row strong { color: var(--text); flex-shrink: 0; }
@@ -138,7 +137,7 @@ export default function SeoPage() {
            SEO for AI search — ticker
            ══════════════════════════════════════════════ */
         .seo-ai-ticker { background: var(--accent); overflow: hidden; padding: 0; }
-        .seo-ai-ticker__label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-align: center; padding: 1.25rem 0 0.5rem; }
+        .seo-ai-ticker__label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0; color: rgba(255,255,255,0.5); text-align: center; padding: 1.25rem 0 0.5rem; }
         .seo-ai-track { display: flex; width: max-content; animation: seo-ai-scroll 14s linear infinite; }
         .seo-ai-track:hover { animation-play-state: paused; }
         @keyframes seo-ai-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -151,8 +150,8 @@ export default function SeoPage() {
            ══════════════════════════════════════════════ */
         .sai-wrap { background: #fff; color: var(--text); padding: 3.5rem 1.25rem; }
         .sai-inner { max-width: 1100px; margin: 0 auto; }
-        .sai-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.125rem; }
-        .sai-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.625rem, 5vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.16; margin-bottom: 1rem; text-wrap: balance; }
+        .sai-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: 1.125rem; }
+        .sai-h2 { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.625rem, 5vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.16; margin-bottom: 1rem; text-wrap: balance; }
         .sai-lead { font-size: clamp(0.9375rem, 2vw, 1.0625rem); color: var(--muted); max-width: 600px; line-height: 1.7; font-weight: 300; margin-bottom: 2.5rem; }
 
         .sai-terms { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2.5rem; }

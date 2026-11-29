@@ -55,7 +55,7 @@ export default function BlogBody({ body, idByKey }: { body: PortableTextBlock[];
         .blog-body h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 1.875rem); letter-spacing: -0.02em; line-height: 1.25; margin: 2.5rem 0 1.25rem; scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
         .blog-body h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1.3; margin: 2rem 0 1rem; scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
         .blog-body h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; line-height: 1.35; margin: 1.5rem 0 0.75rem; scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
-        .blog-body h5 { font-weight: 700; font-size: 0.9375rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 1.25rem 0 0.625rem; scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
+        .blog-body h5 { font-weight: 700; font-size: 0.9375rem; letter-spacing: 0; color: var(--muted); margin: 1.25rem 0 0.625rem; scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
         .blog-body p { margin-bottom: 1.25rem; }
         .blog-body ul, .blog-body ol { margin: 0 0 1.5rem 1.25rem; }
         .blog-body li { margin-bottom: 0.5rem; }

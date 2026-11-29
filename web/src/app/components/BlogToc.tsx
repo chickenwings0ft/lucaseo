@@ -47,7 +47,7 @@ export default function BlogToc({ items }: { items: TocItem[] }) {
           .blog-toc--mobile { display: none; }
         }
         .blog-toc__title {
-          font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+          font-size: 0.75rem; font-weight: 700; letter-spacing: 0;
           color: var(--muted); margin-bottom: 1rem;
         }
 
