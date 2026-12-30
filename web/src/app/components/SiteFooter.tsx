@@ -68,6 +68,7 @@ const en = {
   bigBtn: "Book a free consultation",
   extra: [
     { href: "/ai-automation-gold-coast", label: "AI Automation" },
+    { href: "/restaurant-booking-system", label: "Restaurant Booking System" },
     { href: "/nfc-review-cards", label: "NFC Review Cards" },
   ],
   area: "Gold Coast & Northern NSW",

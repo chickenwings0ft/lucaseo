@@ -68,6 +68,7 @@ const icons = {
   ads: "M4 13V8l11-4v13L4 13Zm0 0 1.5 5h2.5l-1-4.2M15 8.5c1.7 0 3 1.1 3 2.5s-1.3 2.5-3 2.5",
   web: "M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13ZM3 9h18M6.5 6.5h.01M9 6.5h.01",
   ai: "M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7ZM19 15c.3 1.7 1 2.4 2.5 2.7-1.6.3-2.2 1-2.5 2.6-.3-1.6-1-2.3-2.5-2.6 1.6-.3 2.2-1 2.5-2.7Z",
+  bookings: "M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-12ZM4 10h16M8.5 3v4M15.5 3v4",
   social: "M20 11.5a7.5 7.5 0 0 1-11.1 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5ZM9 11.5h.01M12.5 11.5h.01M16 11.5h.01",
 };
 
@@ -209,6 +210,19 @@ export default async function HomePage() {
               </span>
             </Link>
           ))}
+
+          <Link href="/restaurant-booking-system" className="hm-svc__card hm-svc__card--wide">
+            <span className="hm-svc__icon">
+              <Icon d={icons.bookings} />
+            </span>
+            <div>
+              <h3>Restaurant booking system</h3>
+              <p>Online bookings, live floor plan and waitlist, set up for your restaurant.</p>
+            </div>
+            <span className="hm-round hm-svc__go">
+              <Arrow />
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -507,6 +521,9 @@ const CSS = `
   .hm-svc__go { position: absolute; left: 2rem; bottom: 2rem; }
   .hm-svc__card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; border-radius: 26px; padding: 1.5rem; background: var(--mist); color: var(--text); text-decoration: none; transition: background-color 200ms; }
   .hm-svc__card .hm-svc__go { left: auto; right: 1.25rem; top: 1.25rem; bottom: auto; }
+  .hm-svc__card--wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.5rem; }
+  .hm-svc__card--wide p { max-width: none; min-height: 0; }
+  .hm-svc__card--wide .hm-svc__go { position: static; margin-left: auto; }
   .hm-svc__icon { flex-shrink: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: var(--brand); }
   .hm-svc__card h3 { font-family: var(--display); font-weight: 600; font-size: 1.375rem; letter-spacing: -0.03em; margin-bottom: 0.375rem; }
   .hm-svc__card p { font-size: 0.875rem; line-height: 1.55; color: var(--muted); max-width: 30ch; min-height: 4.65em; }

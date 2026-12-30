@@ -26,6 +26,7 @@ const enLinks = [
 
 const enMobileExtra = [
   { href: "/ai-automation-gold-coast", label: "AI automation" },
+  { href: "/restaurant-booking-system", label: "Restaurant bookings" },
   { href: "/nfc-review-cards", label: "NFC review cards" },
   { href: "/clients", label: "Clients" },
   { href: "/about", label: "About Lucas" },
