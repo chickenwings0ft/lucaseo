@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 const STORAGE_KEY = "qp_dismissed";
 const EXIT_MS = 180;
-const HIDDEN_ON = ["/nfc-review-cards", "/invoice"];
+const HIDDEN_ON = ["/nfc-review-cards", "/invoice", "/restaurant-booking-system/demo"];
 
 export default function QuotePopup() {
   const pathname = usePathname();

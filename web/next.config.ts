@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    return [
+      // Hashed files of the booking demo never change under the same name.
+      { source: "/booking-demo/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/booking-demo/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
+  },
   async redirects() {
     return [
       { source: "/clients/brilla", destination: "/clients/briya", permanent: true },

@@ -60,7 +60,7 @@ const faqs = [
   { q: "Can two guests book the same table at the same time?", a: "No. If two people confirm at the same moment, the first one gets the table and the second is told that time has just filled up." },
   { q: "Can guests change or cancel without calling?", a: "Yes. Each booking has its own private link to change or cancel it, up to the cut-off you choose. After that, they are asked to call you." },
   { q: "Does it take deposits or card payments?", a: "Not today. It doesn't charge guests or store card details, and it isn't connected to a POS." },
-  { q: "What language is it in?", a: "Your guests can book in English or Spanish. The staff dashboard is currently in Spanish only, so ask us about English before you decide." },
+  { q: "What language is it in?", a: "Your guests can book in English or Spanish. The live demo shows the staff screens in English, but the system itself still has them in Spanish, so ask us about English before you decide." },
   { q: "Do I need a new website?", a: "No. You can link to your booking page from the site you already have. If you want a new site too, we can build it.", citeLink: { text: "See web design", href: "/web" } },
 ];
 
@@ -126,7 +126,8 @@ export default function RestaurantBookingSystemPage() {
               <p className="rb-hero__lead">Guests book online and get a real table, not a request. Your team sees every table, every hour, on one screen. We set it up for your Gold Coast restaurant.</p>
               <div className="k-actions k-on-dark">
                 <DemoButton light>Book a demo</DemoButton>
-                <a href="#service" className="k-btn k-btn--ghost">See what it does</a>
+                {/* Plain links: the demo needs a full page load so session recording stays off there. */}
+                <a href="/restaurant-booking-system/demo" className="k-btn k-btn--ghost">Try it yourself</a>
               </div>
             </div>
             <FloorNight />
@@ -148,6 +149,12 @@ export default function RestaurantBookingSystemPage() {
                 <li>Offers the waitlist when the day is full</li>
                 <li>Confirms automatically, or waits for your approval</li>
               </ul>
+              <div className="k-actions" style={{ marginTop: "2rem" }}>
+                <a href="/restaurant-booking-system/demo" className="k-btn">
+                  Book a pretend table
+                  <span className="k-btn__dot"><Arrow /></span>
+                </a>
+              </div>
             </div>
           </div>
         </section>

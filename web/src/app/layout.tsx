@@ -48,7 +48,8 @@ export default function RootLayout({
         </Script>
         <Script id="clarity-init" strategy="afterInteractive">
           {`
-            (function(c,l,a,r,i,t,y){
+            // The booking demo promises that nothing typed there leaves the browser, so it is never recorded.
+            if (!location.pathname.startsWith('/restaurant-booking-system/demo')) (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
               t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
               y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
