@@ -7,7 +7,7 @@ export default defineType({
   groups: [
     {name: 'content', title: 'Contenido', default: true},
     {name: 'ctas', title: 'Botones CTA'},
-    {name: 'faq', title: 'Preguntas frecuentes'},
+    {name: 'faq', title: 'FAQ y JSON-LD'},
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
@@ -203,6 +203,26 @@ export default defineType({
           },
         },
       ],
+    }),
+    defineField({
+      name: 'jsonLd',
+      title: 'JSON-LD (schema)',
+      type: 'text',
+      group: 'faq',
+      rows: 14,
+      description:
+        'Opcional. Pega aquí el JSON-LD (con o sin la etiqueta <script>). Si es un FAQPage, sus preguntas salen también en el módulo de FAQ del artículo (Google exige que se vean) y se suman a las de arriba. Cualquier otro schema (HowTo, Product, LocalBusiness…) se añade tal cual a la página.',
+      validation: (r) =>
+        r.custom((value?: string) => {
+          if (!value || !value.trim()) return true
+          const cleaned = value.replace(/<script[^>]*>/gi, '').replace(/<\/script>/gi, '').trim()
+          try {
+            JSON.parse(cleaned)
+            return true
+          } catch (e) {
+            return `El JSON no es válido: ${(e as Error).message}`
+          }
+        }),
     }),
     defineField({
       name: 'seoTitle',

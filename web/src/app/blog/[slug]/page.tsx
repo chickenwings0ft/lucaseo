@@ -13,6 +13,7 @@ import FaqSection from "../../components/FaqSection";
 import { getBlogPost, getBlogSlugs } from "@/lib/blog";
 import { extractToc } from "@/lib/toc";
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema";
+import { jsonLdString, parseCustomJsonLd } from "@/lib/customJsonLd";
 import type { PortableTextBlock } from "@portabletext/react";
 
 type Props = {
@@ -74,6 +75,12 @@ export default async function BlogPostPage({ params }: Props) {
     { name: "Blog", url: "https://lucaseo.com/blog" },
     { name: post.title, url: `https://lucaseo.com/blog/${post.slug}` },
   ]);
+
+  // FAQs from the FAQ field come first; questions in pasted JSON-LD are added
+  // after them (skipping repeats), so both ways of entering FAQs work together.
+  const custom = parseCustomJsonLd(post.jsonLd);
+  const seen = new Set((post.faqs ?? []).map((f) => f.q.trim().toLowerCase()));
+  const faqs = [...(post.faqs ?? []), ...custom.faqs.filter((f) => !seen.has(f.q.trim().toLowerCase()))];
 
   return (
     <>
@@ -139,8 +146,8 @@ export default async function BlogPostPage({ params }: Props) {
             <AdSlot slot="blog-in-article" />
           </div>
 
-          {post.faqs && post.faqs.length > 0 && (
-            <FaqSection topic={post.title} faqs={post.faqs} title="Frequently asked questions" />
+          {faqs.length > 0 && (
+            <FaqSection topic={post.title} faqs={faqs} title="Frequently asked questions" />
           )}
 
           <BlogClosing cta={{ label: post.cta1Label ?? "", href: post.cta1Href ?? "" }} />
@@ -151,6 +158,9 @@ export default async function BlogPostPage({ params }: Props) {
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {custom.blocks.map((block, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(block) }} />
+      ))}
     </>
   );
 }
